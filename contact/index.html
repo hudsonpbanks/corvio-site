@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Corvio</title>
+<meta name="description" content="Text or email Hudson at Corvio about a website, Shopify store, online booking or Google profile.">
+<link rel="canonical" href="https://corviosystems.com/contact/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://corviosystems.com/contact/">
+<meta property="og:title" content="Contact | Corvio">
+<meta property="og:description" content="Text or email Hudson at Corvio about a website, Shopify store, online booking or Google profile.">
+<meta property="og:image" content="https://corviosystems.com/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/fonts/poppins.css">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="on-blue">
+<nav class="wrap nav" aria-label="Main">
+<a class="brand" href="/"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><path d="M31.5 9.5A15 15 0 1 0 31.5 30.5" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"></path><circle cx="20" cy="20" r="5" fill="#fff"></circle></svg><span>corvio</span></a>
+<div class="links"><a href="/services/">Services</a><a href="/work/">Work</a><a href="/how-it-works/">How it works</a><a href="/about/">About</a><a class="cta" href="/contact/" aria-current="page">Contact</a></div>
+<details class="menu"><summary>Menu</summary><div><a href="/services/">Services</a><a href="/work/">Work</a><a href="/how-it-works/">How it works</a><a href="/about/">About</a><a href="/contact/">Contact</a></div></details>
+</nav>
+<div class="wrap top"><h1>Tell me what's not working.</h1><p>A couple of sentences is enough. If you have a website already, send the link.</p></div>
+</header>
+<main id="main">
+<section class="wrap sect two"><div><h2>Straight to me</h2><div class="direct"><a href="sms:+13854842546">(385) 484-2546</a><a href="mailto:hudsonpbanks@gmail.com">hudsonpbanks@gmail.com</a></div></div>
+<form id="note"><label>Your name<input name="name" autocomplete="name" required></label><label>Business name and city<input name="biz" autocomplete="organization" required></label><label>Website <small>(if you have one)</small><input name="site" inputmode="url"></label><label>What do you need?<textarea name="need" required></textarea></label>
+<div class="send"><button class="btn blue" name="via" value="sms">Open as a text</button><button class="btn line" name="via" value="mail">Open as an email</button></div>
+<p style="margin:0;color:#3C4250">This fills in a message on your device. Nothing goes out until you press send.</p></form></section>
+<script>
+document.getElementById('note').addEventListener('submit',e=>{
+e.preventDefault();
+const f=new FormData(e.target),site=f.get('site').trim();
+const t=`Hi Hudson, this is ${f.get('name')} from ${f.get('biz')}.${site?' Site: '+site+'.':''} ${f.get('need')}`;
+const b=encodeURIComponent(t);
+location.href=e.submitter&&e.submitter.value==='mail'?`mailto:hudsonpbanks@gmail.com?subject=${encodeURIComponent('Website help for '+f.get('biz'))}&body=${b}`:`sms:+13854842546?&body=${b}`;
+});
+</script>
+</main>
+<footer class="ink">
+<div class="wrap end bare">
+
+<nav class="flinks" aria-label="Footer"><a href="/">Home</a><a href="/services/">Services</a><a href="/work/">Work</a><a href="/how-it-works/">How it works</a><a href="/about/">About</a><a href="/home-services/">For home services</a><a href="/contact/">Contact</a></nav>
+<div class="foot"><span>Corvio. Built by Hudson Banks.</span><span>Working remotely with businesses anywhere</span></div>
+</div>
+</footer>
+</body>
+</html>
