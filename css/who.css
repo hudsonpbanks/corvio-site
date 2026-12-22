@@ -1,0 +1,16 @@
+.wh-top{padding-block:calc(var(--hdr) + clamp(44px,5vw,76px)) clamp(36px,4vw,56px)}
+.wh-top h1{max-width:14em}.wh-top .lede{margin-top:22px;color:var(--mute)}
+.wh-jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.wh-jump a{display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:99px;background:var(--wash);font-size:15px;font-weight:500;text-decoration:none;transition:background-color .15s,color .15s}
+@media(hover:hover){.wh-jump a:hover{background:var(--blue);color:#fff}}
+.wh{padding-bottom:var(--sec)}
+.wh section{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr);gap:20px clamp(28px,4.5vw,64px);align-items:start;padding-block:clamp(32px,3.6vw,48px);border-top:1px solid var(--line)}
+.wh h2{font-size:clamp(25px,2.1vw,30px);line-height:1.2;letter-spacing:-.028em}
+.n p{margin-top:8px;color:var(--mute);font-size:16px}
+.t{max-width:32em}
+.ln{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:10px}.ln .link{display:inline-flex;align-items:center;min-height:44px}.ln .btn{margin-top:8px}
+.wh figure img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r)}
+.wh .pg img{object-position:50% 0;box-shadow:0 0 0 1px var(--line)}
+.wh figcaption{margin-top:8px;font-size:14px;line-height:1.45;color:var(--mute)}
+@media(max-width:1000px){.wh section{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}.wh figure{grid-column:2;max-width:380px}}
+@media(max-width:700px){.wh section{display:block}.t{margin-top:14px}.wh figure{margin-top:18px;max-width:none}}

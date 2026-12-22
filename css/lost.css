@@ -1,0 +1,18 @@
+/* The dot sits on the footer, which is the floor. --c is the size of the C. */
+.lost{--g:max(var(--gut),calc(50vw - 600px + var(--gut)));--c:min(42vw,64svh,620px);position:relative;overflow:hidden;min-height:max(620px,calc(100svh - 150px));padding:calc(var(--hdr) + clamp(40px,7vw,104px)) var(--g) calc(var(--c)*.25 + 40px)}
+.lost-t{position:relative;z-index:1;max-width:min(54%,680px)}
+.lost h1{font-size:clamp(35.2px,3.96vw,62.4px);line-height:1.06}
+.lost .lede{margin-top:24px;min-height:3.2em}
+.lost nav{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.lost .btn.line{margin-right:8px}
+.lost .lk{display:flex;align-items:center;min-height:56px;margin-right:10px;font-weight:500}
+.c{position:absolute;right:var(--g);top:calc(var(--hdr) + (100% - var(--hdr) - var(--c)*1)/2);width:var(--c);height:var(--c);color:var(--blue);overflow:visible}
+.d{position:absolute;left:calc(100% - var(--g) - var(--c)*1.28);bottom:0;width:calc(var(--c)*.25);height:calc(var(--c)*.25);padding:0;border:0;border-radius:50%;background:var(--blue);touch-action:none;cursor:grab;z-index:2;-webkit-tap-highlight-color:transparent}
+.d:active{cursor:grabbing}
+@media(scripting:none){.jsy{display:none}.d{pointer-events:none}}
+@media(max-width:800px){
+.lost{--c:min(62vw,300px);min-height:0;padding:calc(var(--hdr) + 36px) var(--gut) calc(var(--c) + 96px)}
+.lost-t{max-width:none}
+.c{top:auto;bottom:56px;right:var(--gut)}
+.d{left:calc(var(--gut) - 4px)}
+}
