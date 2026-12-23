@@ -15,7 +15,7 @@ const Gem = (() => {
     float w=fb(p*2.)*.55;vec2 q=vec2(p.x*1.1+w,p.y*8.5+w*3.2+ns(p*vec2(2.,20.))*.9);
     float id=floor(q.y),f=fract(q.y);float r=h1(vec2(id,3.));
     float fire=.5+.5*sin(6.28*(r*1.7+g.x*.75+g.y*.4+p.x*.35));
-    vec3 c=hue(r*.95+g.x*.42-g.y*.25+p.x*.18);
+    vec3 c=hue(r*.8+g.x*.42-g.y*.25+p.x*.18);c=mix(vec3(dot(c,vec3(.3,.59,.11))),c,.66);c*=vec3(1.05,.68,.86);c+=vec3(.05,.035,.03);
     vec3 b=mix(vec3(.03,.035,.07),vec3(.09,.12,.2),fb(p*5.));
     float band=smoothstep(0.,.13,f)*smoothstep(1.,.75,f);
     return b+c*c*band*(.12+1.05*fire*fire)*(.55+.7*fb(p*vec2(7.,3.)+id));}
