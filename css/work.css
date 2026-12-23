@@ -69,13 +69,13 @@
 .ryze .w-copy{margin-top:20px}
 
 /* Instagram: one row, the two names on one line */
-.insta{padding-block:clamp(64px,7vw,104px)}
-.insta .wrap{display:grid;grid-template-columns:4fr 4fr 4fr;column-gap:clamp(32px,5vw,80px);align-items:end}
-.insta h2{grid-row:1;grid-column:1;font-size:clamp(28.56px,2.59vw,37.44px);align-self:start}
-.insta article{display:grid;grid-template-rows:auto auto auto;grid-row:1}
-.insta h3{height:clamp(84px,8.4vw,120px);display:flex;align-items:flex-end}
-.insta h3 img{width:auto;max-height:100%}.insta-b h3 img{max-height:46%}
-.insta p{margin-top:20px;max-width:22em}
+
+
+
+
+
+
+
 
 @media(max-width:1100px){.chelsea{grid-template-columns:minmax(0,907px)}}
 @media(max-width:1100px) and (min-width:901px){.ryze-t{grid-column:9/14}.ryze-site{grid-column:5/9;width:calc(100% - 28px)}.ryze-job{grid-column:1/7}}
@@ -90,7 +90,7 @@
 .ryze{display:block}.ryze-job img{height:auto;aspect-ratio:4/3;border-radius:0}.ryze-job figcaption{padding-left:var(--gut)}
 .ryze-site{width:calc(100% - 2*var(--gut));margin:28px var(--gut) 0;box-shadow:none;border:1px solid var(--line)}
 .ryze-t{padding:36px var(--gut) 0}
-.insta .wrap{grid-template-columns:1fr 1fr}.insta h2{grid-column:1/-1;margin-bottom:36px}.insta article{grid-row:2}
+
 }
 @media(min-width:681px) and (max-width:900px){.ryze{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);column-gap:40px;padding-inline:var(--gut)}.ryze-job{grid-column:1/-1;margin-inline:calc(var(--gut)*-1)}.ryze-job img{aspect-ratio:16/9}.ryze-site{grid-column:1;grid-row:2;width:100%;margin:32px 0 0;align-self:start}.ryze-t{grid-column:2;grid-row:2;padding:28px 0 0}}
 @media(max-width:700px){.peak{background:#EAEFE8}}
@@ -98,6 +98,14 @@
 .brower{display:block}.brower-hat{aspect-ratio:1/1}
 .brower-t{padding:48px var(--gut) 40px}.brower-s{width:auto;margin:0;padding:0 max(var(--gut),14vw) var(--sec) var(--gut)}
 .shop{height:min(560px,68svh)}
-.insta .wrap{display:block}.insta article+article{margin-top:52px}.insta h3{height:auto}.insta h3 img{max-height:none;width:min(100%,280px)}.insta-b h3 img{width:min(100%,280px)}.insta p{margin-top:14px}
+
 }
 @media(max-width:360px){.ba figcaption button{font-size:16px}}
+
+.insta{padding-block:clamp(64px,7vw,104px)}
+.insta .wrap{display:grid;gap:52px}
+.insta-t p{margin-top:16px}
+.insta h3{height:64px;display:flex;align-items:flex-end}.insta h3 img{width:auto;max-width:100%;max-height:64px;object-fit:contain;object-position:left bottom}
+.insta article p{margin:16px 0 0;max-width:20em}
+@media(min-width:561px){.insta .wrap{grid-template-columns:1fr 1fr;column-gap:clamp(32px,4vw,56px)}.insta-t{grid-column:1/-1}}
+@media(min-width:1080px){.insta .wrap{grid-template-columns:repeat(4,minmax(0,1fr))}}

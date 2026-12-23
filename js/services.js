@@ -37,4 +37,21 @@ if(r&&!still.matches&&r.animate&&'IntersectionObserver'in window){
  const io=new IntersectionObserver(([e])=>{if(!e.isIntersecting)return;io.disconnect();r.animate([{transform:'rotate(-150deg)'},{transform:'none'}],{duration:900,easing:ease})},{threshold:.35});
  io.observe(r);
 }
+/* the small tool: what to fix first */
+const fx=d.querySelector('[data-fix]');
+if(fx){
+ const L=[["I don't have a website",'a website','#websites'],['My site looks old','a new site','#websites'],["People can't find us on Google",'your Google profile','#google'],['Customers have to call to book','online booking','#booking'],['I miss calls while I work','missed call texts','#automations'],['My online store is a mess','your Shopify store','#shopify'],['I run it all from a spreadsheet','custom software','#software'],['Our Instagram went quiet','social media','#social'],["I can't change my own site",'AI editing','#ai-editing']];
+ const on=new Set(),box=fx.querySelector('.picks'),out=fx.querySelector('.out'),go=fx.querySelector('.go a');
+ const link=i=>{const a=d.createElement('a');a.href=L[i][2];a.textContent=L[i][1];return a};
+ L.forEach((x,i)=>{const b=d.createElement('button');b.type='button';b.textContent=x[0];b.setAttribute('aria-pressed','false');box.append(b);
+  b.addEventListener('click',()=>{
+   on.has(i)?on.delete(i):on.add(i);b.setAttribute('aria-pressed',on.has(i));
+   const l=[...on].sort((p,q)=>p-q).filter((v,k,a)=>!(v===1&&a.includes(0)));
+   out.replaceChildren();
+   if(!l.length)out.textContent='Nothing picked yet.';
+   else{out.append("We'd start with ",link(l[0]));if(l.length>1){out.append(', then ');l.slice(1).forEach((v,k)=>{if(k)out.append(k===l.length-2?' and ':', ');out.append(link(v))})}out.append('.')}
+   go.hidden=!l.length;
+   go.href='sms:+13854842546?&body='+encodeURIComponent('Hi, I need help with: '+l.map(v=>L[v][1]).join(', ')+'. My business is ');
+  })});
+}
 })();
