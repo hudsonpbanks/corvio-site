@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Casa Carlini | An independent publisher's whole house of books</title>
+<meta name="description" content="Casa Carlini is an independent publishing house. Browse 526 books on one set of shelves, read a first page, and buy direct.">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta property="og:title" content="Casa Carlini homepage concept">
+<meta property="og:description" content="526 books on one set of shelves. A homepage concept by Corvio.">
+<meta property="og:image" content="https://corviosystems.com/p/casa-4mw8/share.jpg">
+<meta name="theme-color" content="#faf8f1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5 28V13L16 5l11 8v15' fill='none' stroke='%23ED1C24' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" href="besley-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://casacarlini.com">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#house">Skip to the books</a>
+<aside class="bar" aria-label="Shipping offer">Free shipping on orders of $25 or more to the US, Canada and the UK</aside>
+<header class="top">
+  <a class="logo" href="#top"><img src="logo.png" width="448" height="241" alt="Casa Carlini home"></a>
+  <nav aria-label="Main">
+    <a href="#house">Books</a>
+    <a href="#authors">Authors</a>
+    <a href="#firstpage">First pages</a>
+    <a href="#prize">The Carlini Prize</a>
+    <a href="#journal">Journal</a>
+  </nav>
+  <label class="find"><span class="vh">Find a title, author or subject</span><input id="q" type="search" placeholder="Find a book" autocomplete="off" spellcheck="false"></label>
+  <button type="button" class="bagbtn" id="bagOpen">Bag <span id="bagN">0</span></button>
+</header>
+
+<main id="top">
+<section class="house" id="house" aria-labelledby="h1">
+  <svg class="roof" aria-hidden="true"></svg>
+  <div class="attic">
+    <h1 id="h1">We publish every book in this house.</h1>
+    <p>Casa Carlini is an independent press: classics in our own editions, and new history, biography and memoir. Buy direct, with free shipping from $25.</p>
+  </div>
+  <div class="ask">
+    <div class="moods" role="group" aria-label="What are you in the mood for?" id="moods"><button type="button" data-k="murder" aria-pressed="false">A good murder</button><button type="button" data-k="love" aria-pressed="false">Romance, eyebrow raised</button><button type="button" data-k="laugh" aria-pressed="false">A proper laugh</button><button type="button" data-k="away" aria-pressed="false">Somewhere far away</button><button type="button" data-k="ideas" aria-pressed="false">Big ideas</button><button type="button" data-k="lives" aria-pressed="false">A remarkable life</button><button type="button" data-k="haunt" aria-pressed="false">Something haunted</button><button type="button" data-k="lang" aria-pressed="false">Another language</button></div>
+  </div>
+  <div class="display" id="display" aria-live="polite"></div>
+  <div class="bench"><p class="count" id="count" role="status"></p>
+  </div>
+  <div class="floors" id="floors"></div>
+  <div class="doors" id="doors">
+    <h2>Browse our eleven imprints</h2>
+    <ul id="doorlist"></ul>
+  </div>
+</section>
+
+<section class="firstpage" id="firstpage" aria-labelledby="fpH">
+  <div class="fptext">
+    <h2 id="fpH">Would you keep reading?</h2>
+    <p>Here is page one of a book we publish, with the cover hidden. Read it first. Then see what it is.</p>
+    <div class="fpbtns"><button type="button" class="btn" id="fpShow">Show me the cover</button><button type="button" class="btn line" id="fpNext">Try another page</button></div>
+    <p class="note">Concept note: this text is from Project Gutenberg, set by us. The real page would use your edition.</p>
+    <div class="fpans" id="fpAns" aria-live="polite"></div>
+  </div>
+  <div class="fpbook" id="fpBook"></div>
+</section>
+
+<section class="authors" id="authors" aria-labelledby="auH">
+  <h2 id="auH">Our authors, on being published here</h2>
+  <div class="auwrap">
+    <blockquote id="auQ" aria-live="polite"></blockquote>
+    <div class="aucovers" role="group" aria-label="Choose an author" id="auC"></div>
+  </div>
+  <div class="event"><p><time datetime="2027-01-13T13:30">January 13, 2027, 1:30 PM</time>Meet Francesca Lessa, co-author of <cite>Operation Condor</cite>, at UCL Social &amp; Historical Sciences in London.</p><a href="https://casacarlini.com/pages/authors">Meet all our authors</a></div>
+</section>
+
+<section class="direct" id="direct" aria-labelledby="dH">
+  <h2 id="dH">Buy it from the people who made it</h2>
+  <div class="sum" id="sum"></div>
+  <dl>
+    <div><dt>Shipping</dt><dd>Free standard shipping from $25 to the US, Canada and the UK. We send orders in 2 to 3 business days.</dd></div>
+    <div><dt>Ebooks</dt><dd>We email you the EPUB file as soon as you order.</dd></div>
+    <div><dt>Returns</dt><dd>Changed your mind about a print book? You have 30 days, if it is unused and you have the receipt. Write to us before you send it back.</dd></div>
+    <div><dt>Where it goes</dt><dd>Your order supports an independent press and the next book on our list.</dd></div>
+  </dl>
+</section>
+
+<section class="prize" id="prize" aria-labelledby="pH">
+  <div class="pin">
+    <h2 id="pH">Have you written a book that belongs in this house?</h2>
+    <div class="pbody">
+      <p class="lead">The Carlini Prize 2028 is for unpublished manuscripts in fiction and nonfiction, written in English and never self-published. Open internationally to writers 18 and over.</p>
+      <ul class="money"><li><b>$2,500</b> for the Book of the Year</li><li><b>$1,000</b> for the winner in each category</li><li><b>$500</b> and an editor's report for each runner-up</li></ul>
+      <p>At least one winner is guaranteed a publication offer, subject to editorial review and contract terms.</p>
+      <p class="fee"><b>Entry fee from $55.</b> The $55 rate is for early entries.</p>
+      <a class="btn inv" href="https://casacarlini.com/pages/about-the-prize">See how to enter</a>
+    </div>
+    <ol class="dates"><li><time datetime="2028-01-15">15 January 2028</time>Submissions open</li><li><time datetime="2028-07-31">31 July 2028</time>Submissions close</li><li><time datetime="2028-09">September</time>Longlist</li><li><time datetime="2028-10">October</time>Shortlist</li><li><time datetime="2028-11">November</time>Finalists</li><li><time datetime="2028-12">December</time>Winners announced</li></ol>
+  </div>
+</section>
+
+<section class="journal" id="journal" aria-labelledby="jH">
+  <div>
+    <h2 id="jH">From the journal</h2>
+    <ul>
+      <li><a href="https://casacarlini.com/blogs/blog/a-book-worth-knowing-why-we-re-still-reading-manhattan-transfer">Why we're still reading <cite>Manhattan Transfer</cite></a><time datetime="2026-12-21">December 21</time></li>
+      <li><a href="https://casacarlini.com/blogs/blog/no-paper-no-printing-still-not-cheap">No paper, no printing, still not cheap</a><time datetime="2026-12-19">December 19</time></li>
+      <li><a href="https://casacarlini.com/blogs/blog/5-books-that-prove-jane-austen-is-a-master-of-the-comic-novel-of-manners">5 books that prove Jane Austen is a master of the comic novel of manners</a><time datetime="2026-12-16">December 16</time></li>
+    </ul>
+  </div>
+  <form id="news" novalidate>
+    <h2>Books worth reading. Emails worth opening.</h2>
+    <label for="em">Email address</label>
+    <div class="row"><input id="em" type="email" autocomplete="email"><button class="btn" type="submit">Join the list</button></div>
+    <p id="emMsg" role="status"></p>
+  </form>
+</section>
+</main>
+
+<footer>
+  <img src="logo.png" width="448" height="241" alt="" loading="lazy">
+  <p>Small press. Big ideas. Since 2016.<br><a href="mailto:hello@casacarlini.com">hello@casacarlini.com</a></p>
+  <nav aria-label="Footer"><a href="https://casacarlini.com/pages/start-here">Start here</a><a href="https://casacarlini.com/pages/our-story">Our story</a><a href="https://casacarlini.com/pages/authors">Our authors</a><a href="https://casacarlini.com/blogs/interviews">Interviews</a><a href="https://casacarlini.com/blogs/news">News</a><a href="https://casacarlini.com/pages/trade-resources">Trade and wholesale</a><a href="https://casacarlini.com/pages/rights-permissions">Rights and permissions</a><a href="https://casacarlini.com/policies/shipping-policy">Shipping</a><a href="https://casacarlini.com/policies/refund-policy">Returns</a></nav>
+  <p class="concept">A homepage concept by <a href="https://corviosystems.com">Corvio</a>, not the live store. Titles, covers and prices are from casacarlini.com on December 23, 2026. Some are sold as a separate print and ebook listing there. First pages are public-domain texts from Project Gutenberg. Checkout is off.</p>
+</footer>
+
+<dialog id="book" aria-labelledby="bkT">
+  <button type="button" class="x" data-close aria-label="Close">Close</button>
+  <div class="stage" id="stage"></div>
+  <div class="info" id="info"></div>
+</dialog>
+<dialog id="bag" aria-labelledby="bagH">
+  <button type="button" class="x" data-close aria-label="Close bag">Close</button>
+  <h2 id="bagH">Your bag</h2>
+  <div id="bagBody"></div>
+</dialog>
+<p class="vh" role="status" id="live"></p>
+<div class="peek" id="peek" aria-hidden="true"></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
