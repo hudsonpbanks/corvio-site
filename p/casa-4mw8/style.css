@@ -218,3 +218,18 @@ footer{grid-template-columns:1fr;margin-top:5rem;padding:2rem 1.25rem}
 .b3.live .cover .sheen::after{opacity:1}
 .stage{background:color-mix(in srgb,var(--c) 26%,#ece6d6)}
 .b3 .spine{background:linear-gradient(#09120821,#09120821),var(--c)}
+
+/* shelves by subject */
+.floor{height:auto;border-bottom:0;padding:0;background:none;box-shadow:none;align-items:stretch}
+.seg{min-width:0;display:flex;flex-direction:column}.seg+.seg{border-left:var(--beam) solid var(--red)}
+.bk{position:relative;display:flex;align-items:flex-end;height:calc(var(--fh) + 14px);padding:0 8px;background:linear-gradient(#efeadc,#f6f2e6 40%,#ece6d5);box-shadow:inset 0 9px 9px -7px #1a141055}
+.lip{height:var(--beam);background:var(--red);display:flex;align-items:center;padding:0 6px;min-width:0}
+.named .lip{height:34px}
+.lab{min-width:0;max-width:100%;height:26px;border:0;border-radius:2px;background:var(--paper);color:var(--ink);padding:0 .65rem;font:600 .9375rem/26px Besley,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background-color 140ms ease,color 140ms ease}
+@media(hover:hover) and (pointer:fine){.lab:hover{background:var(--ink);color:var(--paper)}}
+.lab:focus-visible{outline-color:var(--paper);outline-offset:1px}
+.count button+button{margin-left:.2rem}
+@media(max-width:820px){.floor{overflow:visible}.seg{width:100%}.bk{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none}.named{--fh:150px}.filtering .floor:not(:has(.on)){display:none}.bench{min-height:128px}}
+
+.floors{border-bottom:var(--beam) solid var(--red)}.floors:not(.named) .floor:first-child .lip{display:none}
+.count button{padding:.5rem 0;margin-right:.9rem}.count button+button{margin-left:0}

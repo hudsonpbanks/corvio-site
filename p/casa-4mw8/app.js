@@ -10,21 +10,26 @@ const phone=matchMedia('(max-width:820px)');
 let filt=null;
 
 /* shelves: spine width follows the paperback price, colours come from each cover */
-function spine(b){const r=hash(b.h),m=phone.matches,w=Math.round((m?30:17)+b.w*(m?20:25)),H=m?172:166,h=Math.round(H*(.84+(r%17)/100)),t=short(b.t),
+function spine(b){const r=hash(b.h),m=phone.matches,w=Math.round((m?30:17)+b.w*(m?20:25)),H=m?(by==='g'?148:172):166,h=Math.round(H*(.84+(r%17)/100)),t=short(b.t),
   f=Math.max(8,Math.min(w*.56,(h-48)/(t.length*.55),17));
   return `<a href="${url(b)}" tabindex="-1" class="sp s${r%3} t${(r>>>4)%4}" data-id="${b.id}" aria-label="${esc(b.t+(b.a?' by '+b.a:''))}" style="--c:#${b.c};--k:#${b.k};--w:${w}px;--h:${h}px;--f:${f.toFixed(1)}px"><span>${esc(t)}</span></a>`}
-function shelves(){const el=$('#floors'),W=el.clientWidth-20,m=phone.matches,rows=[];
-  if(m){const n=5,per=Math.ceil(B.length/n);for(let i=0;i<n;i++)rows.push(B.slice(i*per,(i+1)*per))}
-  else{let row=[],s=0;for(const b of B){const w=Math.round(17+b.w*25);if(s+w>W){rows.push(row);row=[];s=0}row.push(b);s+=w}rows.push(row)}
-  el.innerHTML=rows.map((r,i)=>`<div class="floor" role="group" aria-label="Shelf ${i+1} of ${rows.length}">${r.map(spine).join('')}</div>`).join('');
-  el.querySelectorAll('.floor').forEach(f=>f.firstChild.tabIndex=0);if(filt)mark()}
+let by='g';
+const seg=(k,list)=>`<div class="seg" style="flex:${list.reduce((a,b)=>a+17+b.w*25,0).toFixed(0)} 1 0"><div class="lip">${k<0?'':`<button type="button" class="lab" data-g="${k}" title="${esc(SHELVES[k])}">${esc(SHELVES[k])}</button>`}</div><div class="bk" role="group" aria-label="${k<0?'Books by color':esc(SHELVES[k])}">${list.map(spine).join('')}</div></div>`;
+function shelves(){const el=$('#floors'),W=el.clientWidth-20,m=phone.matches,rows=[],wd=b=>17+b.w*25;
+  if(by==='c'){if(m){const n=5,per=Math.ceil(B.length/n);for(let i=0;i<n;i++)rows.push([[-1,B.slice(i*per,(i+1)*per)]])}
+    else{let row=[],s=0;for(const b of B){const w=wd(b);if(s+w>W){rows.push([[-1,row]]);row=[];s=0}row.push(b);s+=w}rows.push([[-1,row]])}}
+  else if(m)SHELVES.forEach((_,k)=>rows.push([[k,B.filter(b=>b.g===k)]]));
+  else{let row=[],s=0;SHELVES.forEach((n,k)=>{const l=B.filter(b=>b.g===k);let left=l.reduce((a,b)=>a+wd(b),0),cur=[];if(row.length&&W-s<Math.min(left,n.length*8.4+30)){rows.push(row);row=[];s=0}
+      for(const b of l){const w=wd(b);if(s+w>W&&left>n.length*8.4+34){row.push([k,cur]);rows.push(row);row=[];cur=[];s=0}cur.push(b);s+=w;left-=w}row.push([k,cur]);s+=14;if(s>W){rows.push(row);row=[];s=0}});if(row.length)rows.push(row)}
+  el.classList.toggle('named',by==='g');el.innerHTML=rows.map(r=>`<div class="floor">${r.map(x=>seg(...x)).join('')}</div>`).join('');
+  el.querySelectorAll('.floor').forEach(f=>$('.sp',f).tabIndex=0);if(filt)mark()}
 function roof(){const s=$('.roof'),w=s.clientWidth,h=s.clientHeight,m=phone.matches,eave=m?(w>500?170:138):212,b=m?7:9,px=w*.5,o=b/2,wall=$('.doors').offsetTop+$('.doors').offsetHeight;
   s.innerHTML=`<path d="M${o} ${h}V${eave}L${px} ${o+4}L${w-o} ${eave}V${h}"/>`}
 
 /* filtering */
 function mark(){const ids=filt&&new Set(filt.list.map(b=>b.id));$('#house').classList.toggle('filtering',!!filt);
   document.querySelectorAll('.sp').forEach(e=>e.classList.toggle('on',!!ids&&ids.has(+e.dataset.id)));
-  if(ids&&phone.matches)document.querySelectorAll('.floor').forEach(f=>{const o=$('.on',f);if(o)f.scrollLeft=o.offsetLeft-60})}
+  if(ids&&phone.matches)document.querySelectorAll('.bk').forEach(f=>{const o=$('.on',f);if(o)f.scrollLeft=o.offsetLeft-60})}
 function show(list,label){const d=$('#display'),n=filt?400:phone.matches?12:8,pick=(filt?[...list].sort((a,b)=>(!!FIRST[b.h]-!!FIRST[a.h])||(b.m.includes('fav')-a.m.includes('fav'))):list).slice(0,n);
   d.innerHTML=pick.map((b,i)=>`<a href="${url(b)}" class="face${first?" new":""}" data-id="${b.id}" style="--i:${i}" aria-label="${esc(b.t+(b.a?' by '+b.a:'')+', from '+usd(from(b)))}"><img src="${src(b,300)}" width="142" height="213" alt=""${i>7?' loading="lazy"':""}></a>`).join('')||`<p style="margin:auto">Nothing in the house by that name. Try a surname, or one word of the title.</p>`;
   d.scrollLeft=0;$('#count').innerHTML=label}
@@ -32,14 +37,15 @@ const BEST=['the-swallows-of-montafia','operation-condor-the-pact-that-terrorize
 let first=true;
 function setF(f,keepQ){filt=f;document.querySelectorAll('#moods button,.door').forEach(b=>b.setAttribute('aria-pressed',!!f&&b.dataset.k===f.k));if(!keepQ)$('#q').value='';
   if(f)show(f.list,`${esc(f.name)}: ${f.list.length} ${f.list.length===1?'book':'books'} <button type="button" id="clr">Show all ${B.length}</button>`);
-  else show(FAV,`Best sellers, then a few favorites. Below, ${B.length} books sorted by color. <button type="button" id="prt">Show what’s in print</button>`);mark();first=false}
+  else show(FAV,`Best sellers, then a few favorites. Below, ${B.length} books by ${by==='g'?'subject':'color'}. <button type="button" id="srt">Sort by ${by==='g'?'color':'subject'}</button> <button type="button" id="prt">Show what’s in print</button>`);mark();first=false}
 $('#moods').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;filt&&filt.k===k?setF(null):setF({k,name:b.textContent,list:B.filter(x=>x.m.includes(k))})};
 $('#doorlist').innerHTML=IMPS.map((n,i)=>`<li><button type="button" class="door" data-k="i${i}" aria-pressed="false"><i>${B.filter(b=>b.n.includes(i)).length}<span class="vh"> books in</span></i><b>${n}</b></button></li>`).join('');
 $('#doorlist').onclick=e=>{const d=e.target.closest('.door');if(!d)return;const i=+d.dataset.k.slice(1);if(filt&&filt.k===d.dataset.k)return setF(null);setF({k:d.dataset.k,name:IMPS[i],list:B.filter(b=>b.n.includes(i))});setTimeout(()=>$('.ask').scrollIntoView({block:'start'}),matchMedia('(prefers-reduced-motion:reduce)').matches?0:340)};
-$('#count').onclick=e=>{if(e.target.id==='clr')setF(null);if(e.target.id==='prt')setF({k:'print',name:'In print',list:B.filter(inPrint)})};
+$('#floors').addEventListener('click',e=>{const l=e.target.closest('.lab');if(!l)return;const k=+l.dataset.g;if(filt&&filt.k==='g'+k)return setF(null);setF({k:'g'+k,name:SHELVES[k],list:B.filter(b=>b.g===k)});$('.ask').scrollIntoView({block:'start'})});
+$('#count').onclick=e=>{if(e.target.id==='clr')setF(null);if(e.target.id==='srt'){by=by==='g'?'c':'g';shelves();fit();setF(null);$('#srt').focus({preventScroll:true})}if(e.target.id==='prt')setF({k:'print',name:'In print',list:B.filter(inPrint)})};
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,'').toLowerCase();
 const MN=Object.fromEntries(MOODS),XT={murder:'mystery crime detective',love:'love',laugh:'comedy funny humor humour',away:'travel adventure',ideas:'philosophy science politics essays',lives:'biography memoir',haunt:'horror gothic ghost scary',lang:'foreign french german spanish portuguese'};
-B.forEach(b=>{b.q=norm(b.t+' '+b.a);b.z=norm(b.m.filter(m=>m!=='fav').map(m=>MN[m]+' '+(XT[m]||'')).join(' ')+' '+b.n.map(i=>IMPS[i]).join(' '))});let qt;
+B.forEach(b=>{b.q=norm(b.t+' '+b.a);b.z=norm(b.m.filter(m=>m!=='fav').map(m=>MN[m]+' '+(XT[m]||'')).join(' ')+' '+b.n.map(i=>IMPS[i]).join(' ')+' '+SHELVES[b.g])});let qt;
 const WORDS=[...new Set(B.flatMap(b=>b.q.split(/[^a-z0-9]+/)).filter(w=>w.length>3))];
 const near=(a,b)=>{if(Math.abs(a.length-b.length)>1)return false;let i=0;while(i<a.length&&a[i]===b[i])i++;const x=a.slice(i),y=b.slice(i);return x.slice(1)===y.slice(1)||x.slice(1)===y||x===y.slice(1)||(x[0]===y[1]&&x[1]===y[0]&&x.slice(2)===y.slice(2))};
 function find(q){const ws=q.split(/\s+/),hit=f=>B.filter(b=>ws.every(w=>f(b,w)));let l=[...new Set([...hit((b,w)=>b.q.includes(w)),...hit((b,w)=>b.q.includes(w)||w.length>3&&(' '+b.z).includes(' '+w))])];if(l.length)return l;
@@ -47,10 +53,10 @@ function find(q){const ws=q.split(/\s+/),hit=f=>B.filter(b=>ws.every(w=>f(b,w)))
 $('#q').oninput=e=>{clearTimeout(qt);qt=setTimeout(()=>{const q=norm(e.target.value.trim());if(q.length<2)return setF(null,true);const l=find(q);setF({k:'q',name:'“'+e.target.value.trim()+'”',list:l},true);const r=$('#display').getBoundingClientRect();if(r.bottom<80||r.top>innerHeight-120)$('.ask').scrollIntoView({block:'start'})},140)};
 
 /* keyboard: one tab stop per shelf */
-$('#floors').onkeydown=e=>{const s=e.target.closest('.sp');if(!s)return;const row=[...s.parentNode.children],i=row.indexOf(s),fl=[...$('#floors').children],r=fl.indexOf(s.parentNode);let t;
+$('#floors').onkeydown=e=>{const s=e.target.closest('.sp');if(!s)return;const kids=f=>[...f.querySelectorAll('.sp')],row=kids(s.closest('.floor')),i=row.indexOf(s),fl=[...$('#floors').children],r=fl.indexOf(s.closest('.floor'));let t;
   if(e.key==='ArrowRight')t=row[i+1];else if(e.key==='ArrowLeft')t=row[i-1];else if(e.key==='Home')t=row[0];else if(e.key==='End')t=row.at(-1);
-  else if(e.key==='ArrowDown'||e.key==='ArrowUp'){const n=fl[r+(e.key==='ArrowDown'?1:-1)];t=n&&n.children[Math.min(i,n.children.length-1)]}else return;
-  e.preventDefault();if(t){row.forEach(x=>x.tabIndex=-1);[...t.parentNode.children].forEach(x=>x.tabIndex=-1);t.tabIndex=0;t.focus()}};
+  else if(e.key==='ArrowDown'||e.key==='ArrowUp'){const n=fl[r+(e.key==='ArrowDown'?1:-1)];t=n&&kids(n)[Math.min(i,kids(n).length-1)]}else return;
+  e.preventDefault();if(t){row.forEach(x=>x.tabIndex=-1);kids(t.closest('.floor')).forEach(x=>x.tabIndex=-1);t.tabIndex=0;t.focus()}};
 /* peek at the cover */
 const pk=$('#peek');let pt;
 function peek(el){const b=B[el.dataset.id],r=el.getBoundingClientRect();pk.innerHTML=`<img src="${src(b,160)}" alt=""><div><strong>${esc(short(b.t))}</strong>${esc(b.a)}<br>From ${usd(from(b))}${inPrint(b)?'':'<br>Ebook only'}</div>`;
