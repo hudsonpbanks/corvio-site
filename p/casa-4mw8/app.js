@@ -65,7 +65,7 @@ function endpaper(cv,b){const S=3,w=cv.width=300*S,h=cv.height=450*S,x=cv.getCon
     x.beginPath();x.moveTo(l,Y+u*.86);x.lineTo(l,Y+u*ev);x.lineTo(X+u*(.2+.6*pk),Y+u*.16);x.lineTo(r,Y+u*ev);x.lineTo(r,Y+u*.86);if(ty)x.closePath();x.stroke();
     if(lit>.55)x.fillRect(X+u*.43,Y+u*.62,u*.14,u*.24);if(ty===2&&lit<.3)x.fillRect(X+u*.34,Y+u*.52,u*.1,u*.1)}}
 function build(b,blind){const d=document.createElement('div');d.className='b3';d.style.cssText=`--c:#${b.c};--k:#${b.k};--d:${Math.round(22+b.w*30)}px`;const f=FIRST[b.h];
-  d.innerHTML=`<div class="back"></div><div class="spine"><span>${esc(short(b.t))}</span></div><div class="edge"></div><div class="block"${f?'':' hidden'}><div class="pg${f&&/^[“"]/.test(f[0])?' q':''}" tabindex="0" role="region" aria-label="First page">${f?f.map(p=>'<p>'+esc(p.replace(/--/g,'—'))+'</p>').join(''):''}</div><div class="fol">1</div></div><div class="cover"><img src="${src(b,700)}" alt="${blind?'':esc('Cover of '+b.t)}"><div class="sheen"></div><canvas class="end" aria-hidden="true"></canvas></div>`;
+  d.innerHTML=`<div class="back"></div><div class="spine"><span>${esc(short(b.t))}</span></div><div class="edge"></div><div class="lid"></div><div class="lid low"></div><div class="block"${f?'':' hidden'}><div class="pg${f&&/^[“"]/.test(f[0])?' q':''}" tabindex="0" role="region" aria-label="First page">${f?f.map(p=>'<p>'+esc(p.replace(/--/g,'—'))+'</p>').join(''):''}</div><div class="fol">1</div></div><div class="cover"><img src="${src(b,700)}" alt="${blind?'':esc('Cover of '+b.t)}"><div class="sheen"></div><canvas class="end" aria-hidden="true"></canvas></div>`;
   endpaper($('canvas',d),b);return d}
 
 /* pull a book */
@@ -74,7 +74,7 @@ function openBook(b,el,push){last=el;cur=b;pk.classList.remove('on');const st=$(
   st.style.setProperty('--c','#'+b.c);st.className='stage';const k=build(b),s=document.createElement('div');s.className='slide';$('.block',k).inert=true;s.append(k);st.replaceChildren(s);
   $('#info').innerHTML=`<h2 id="bkT" tabindex="-1" autofocus>${esc(b.t)}</h2><p class="by">${b.a?'by '+esc(b.a):''}</p><p class="hook">${esc(b.s)}</p><form id="buy"><fieldset class="fmt"><legend>Choose a format</legend>${o.map(([n,p],i)=>`<label><input type="radio" name="f" value="${n}|${p}" ${i?'':'checked'}>${n}${n==='Paperback + ebook'&&sv>0?` <em>Save ${usd(sv)}</em>`:''}<b>${usd(p)}</b></label>`).join('')}</fieldset><div class="acts"><button class="btn" type="submit">Add to bag</button>${FIRST[b.h]?'<button class="btn line" type="button" id="peekIn" aria-expanded="false">Read page one</button>':''}</div></form><p class="vh" role="status" id="say"></p><p class="fine">Free shipping from $25 to the US, Canada and the UK. <a href="https://casacarlini.com/products/${b.h}">See it on the current site</a></p>`;
   dlg.showModal();$('#info').scrollTop=0;dlg.scrollTop=0;if(push!==false)history.pushState({book:b.h},'','?book='+b.h);if(el&&!calm.matches){air=fly(el,k);if(el.matches('.sp,.face'))el.classList.add('out')}
-  const pi=$('#peekIn');if(pi)pi.onclick=()=>{const op=k.classList.toggle('open');st.classList.toggle('opened',op);pi.textContent=op?'Close the book':'Read page one';pi.setAttribute('aria-expanded',op);$('.block',k).inert=!op;if(op&&phone.matches)dlg.scrollTo({top:0,behavior:'smooth'})};
+  const pi=$('#peekIn');if(pi)pi.onclick=()=>{level(k);const op=k.classList.toggle('open');st.classList.toggle('opened',op);pi.textContent=op?'Close the book':'Read page one';pi.setAttribute('aria-expanded',op);$('.block',k).inert=!op;if(op&&phone.matches)dlg.scrollTo({top:0,behavior:'smooth'})};
   $('#buy').onsubmit=e=>{e.preventDefault();const [n,p]=new FormData(e.target).get('f').split('|');add(b,n,+p);const t=$('button[type=submit]',e.target);t.textContent='Added';setTimeout(()=>t.textContent='Add to bag',1400)}}
 document.addEventListener('click',e=>{const s=e.target.closest('.sp,.face');if(s){if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();openBook(B[s.dataset.id],s)}const x=e.target.closest('[data-close]');if(x)x.closest('dialog')===dlg?shut():x.closest('dialog').close();if(e.target instanceof HTMLDialogElement){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target===dlg?shut():e.target.close()}});
 dlg.addEventListener('close',()=>{air.forEach(a=>a.cancel());air=[];document.querySelectorAll('.out').forEach(e=>e.classList.remove('out'));if(history.state&&history.state.book)history.back();last&&last.isConnected&&last.focus({preventScroll:true});pk.classList.remove('on')});
@@ -85,7 +85,15 @@ function fly(el,k){const st=k.closest('.stage'),r=el.getBoundingClientRect(),q=s
   return[k.animate([{transform:sp?T(x,y,-W*s/2,90,0,s,r.width/D):T(x,y,0,0,0,s,s),easing:'cubic-bezier(.23,1,.32,1)'},{transform:sp?T(x,y-26,120,84,0,s*1.06,r.width/D):T(x,y-14,60,4,0,s*1.03,s),offset:.24,easing:'cubic-bezier(.77,0,.175,1)'},{transform:T(0,0,0,26,3,1,1)}],t),
   st.animate([{perspective:'20000px'},{perspective:'20000px',offset:.24},{perspective:'1800px'}],t),$('#info').animate([{opacity:0},{opacity:0,offset:.4},{opacity:1}],t)]}
 let air=[];
-function shut(){if(!dlg.open)return;const k=$('#stage .b3');if(calm.matches||!air.length||k.classList.contains('open')||!last||!last.isConnected)return dlg.close();
+/* the book turns to face the mouse */
+function level(k){k.classList.remove('live');k.style.transform='';k.style.removeProperty('--lx')}
+function turn(box,ok){if(calm.matches||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+  box.addEventListener('pointermove',e=>{const k=$('.b3',box);if(!k||e.pointerType==='touch'||!ok(k))return;const r=box.getBoundingClientRect(),x=Math.max(-1,Math.min(1,(e.clientX-r.left-r.width/2)/(r.width*.42))),y=Math.max(-1,Math.min(1,(e.clientY-r.top-r.height/2)/(r.height*.46)));
+    k.classList.add('live');k.style.transform=`rotateY(${(x*52).toFixed(1)}deg) rotateX(${(-y*20).toFixed(1)}deg)`;k.style.setProperty('--lx',(50+x*42).toFixed(0)+'%')});
+  box.addEventListener('pointerleave',()=>{const k=$('.b3',box);if(k)level(k)})}
+turn($('#stage'),k=>!k.classList.contains('open')&&!air.some(a=>a.playState==='running'));
+turn($('#fpBook'),k=>k.classList.contains('shut'));
+function shut(){if(!dlg.open)return;const k=$('#stage .b3');if(k.classList.contains('live')&&air.length){k.classList.remove('live');k.style.transition='transform 150ms cubic-bezier(.23,1,.32,1)';k.style.transform='';setTimeout(shut,150);return}if(calm.matches||!air.length||k.classList.contains('open')||!last||!last.isConnected)return dlg.close();
   air.forEach(a=>{a.updatePlaybackRate(-1.6);a.play()});air[0].onfinish=()=>dlg.close()}
 dlg.addEventListener('cancel',e=>{e.preventDefault();shut()});
 function fit(){const c=document.createElement('canvas').getContext('2d');document.querySelectorAll('.sp').forEach(e=>{const s=e.firstChild,g=getComputedStyle(s),H=parseFloat(e.style.getPropertyValue('--h'))-44,W=parseFloat(e.style.getPropertyValue('--w'));
@@ -102,7 +110,7 @@ $('#bagOpen').onclick=()=>{draw();$('#bag').showModal()};$('#bagBody').onclick=e
 /* first page, cover hidden */
 const FP=['howards-end','whose-body','great-expectations','jane-eyre','my-man-jeeves','dubliners','mrs-dalloway','the-great-gatsby','peter-pan','dracula','persuasion','wuthering-heights','adventures-of-huckleberry-finn','david-copperfield'].filter(h=>FIRST[h]&&byH[h]);let fi=-1,fk,fs;
 function nextFP(){fi=(fi+1)%FP.length;fk=build(byH[FP[fi]],true);fs=document.createElement('div');fs.className='slide';fs.append(fk);$('#fpBook').replaceChildren(fs);$('#fpAns').innerHTML='';$('#fpShow').disabled=false;$('#fpShow').hidden=false}
-$('#fpNext').onclick=nextFP;$('#fpShow').onclick=()=>{const b=byH[FP[fi]];fk.classList.add('shut');fs.classList.add('shut');$('.block',fk).inert=true;$('img',fk).alt='Cover of '+b.t;$('#fpShow').hidden=true;$('#fpAns').innerHTML=`<h3>${esc(b.t)}</h3><p>by ${esc(b.a)}, from ${usd(from(b))}</p><button type="button" class="btn" id="fpGet">See formats</button>`;$('#fpGet').onclick=e=>openBook(b,e.target);$('#fpGet').focus({preventScroll:true})};
+$('#fpNext').onclick=nextFP;$('#fpShow').onclick=()=>{const b=byH[FP[fi]];level(fk);fk.classList.add('shut');fs.classList.add('shut');$('.block',fk).inert=true;$('img',fk).alt='Cover of '+b.t;$('#fpShow').hidden=true;$('#fpAns').innerHTML=`<h3>${esc(b.t)}</h3><p>by ${esc(b.a)}, from ${usd(from(b))}</p><button type="button" class="btn" id="fpGet">See formats</button>`;$('#fpGet').onclick=e=>openBook(b,e.target);$('#fpGet').focus({preventScroll:true})};
 nextFP();
 
 /* authors */
