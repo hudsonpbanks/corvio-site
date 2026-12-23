@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bones &amp; Stones | Vintage and handmade gemstone jewelry</title>
+<meta name="description" content="Vintage jewelry given a second life, and new pieces made by hand with opal, lapis, garnet, jade and pearl. Free US shipping on orders over $100.">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta property="og:title" content="Bones &amp; Stones homepage concept">
+<meta property="og:description" content="Vintage jewelry, transformed. A homepage concept by Corvio.">
+<meta property="og:image" content="https://corviosystems.com/p/bones-7kq2/img/share.jpg">
+<meta property="og:url" content="https://corviosystems.com/p/bones-7kq2/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F2A33A">
+<link rel="preload" href="lettering.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/hero.webp" as="image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='16' rx='12' ry='15' fill='%23F2A33A'/%3E%3Cellipse cx='16' cy='16' rx='9' ry='12' fill='%230C3A2D'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#finds">Skip to the jewelry</a>
+<aside class="bar" aria-label="Shipping offer">Free shipping on orders over $100</aside>
+<header class="top">
+  <a class="logo" href="#home" aria-label="Bones &amp; Stones home">Bones &amp; Stones</a>
+  <nav aria-label="Main">
+    <a href="#stones">Shop by stone</a>
+    <a href="#finds">All jewelry</a>
+    <a href="#story">Our story</a>
+    <a href="#know">Shipping and returns</a>
+  </nav>
+  <button class="bagbtn" id="bagOpen" type="button" aria-haspopup="dialog">Bag <span id="bagCount">0</span></button>
+</header>
+
+<main id="home">
+<section class="hero">
+  <h1><span>Vintage</span> <span>jewelry</span> <span>transformed</span></h1>
+  <img class="muse" src="img/hero.webp" width="1300" height="1300" alt="Woman in profile wearing a long earring: a sparkling stud, a banded green stone and a gold cowrie shell">
+  <div class="pitch">
+    <p>We give vintage jewelry a second life and make new pieces by hand from recycled materials.</p>
+    <a class="btn" href="#finds">Shop the jewelry</a>
+  </div>
+  <button class="wearing" type="button" data-open="cowrie"><b>Opal and cowrie earrings</b><span>$125</span></button>
+</section>
+
+<section class="stones" id="stones" aria-labelledby="stonesH">
+  <div class="intro">
+    <h2 id="stonesH">Find your stone</h2>
+    <p>Pick one, then move across it to turn it in the light.</p>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Stones" id="tabs"></div>
+  <div class="gem" id="gem"><canvas id="gl" aria-hidden="true"></canvas></div>
+  <div class="match" id="match" role="tabpanel" aria-live="polite" tabindex="0"></div>
+</section>
+
+<section class="finds" id="finds" aria-labelledby="findsH">
+  <h2 id="findsH">The finds</h2>
+  <div class="filters" role="group" aria-label="Filter jewelry" id="filters"></div>
+  <p class="count" id="count" role="status"></p>
+  <ul class="grid" id="grid"></ul>
+  <a class="btn line" href="https://www.bonestones.com/collections/all">See the full catalog</a>
+</section>
+
+<section class="story" id="story" aria-labelledby="storyH">
+  <img src="img/black-pearl.webp" width="1500" height="1500" loading="lazy" alt="Woman wearing a black pearl necklace with a gold nest pendant in a workshop">
+  <div>
+    <h2 id="storyH">Old stones<br>new stories</h2>
+    <p class="lead">Bones &amp; Stones is a BIPOC-owned jewelry business. We repurpose vintage pieces and handcraft new ones, and each one carries a story from the culture behind it.</p>
+    <p>You'll find vintage designer pieces next to one-off work: Ethiopian opal, Baltic amber, a hand-carved jade cicada, gold-plated ginkgo leaves.</p>
+    <button class="link" type="button" data-open="pearl">Shop the black pearl she's wearing, $50</button>
+  </div>
+</section>
+
+<section class="duo" aria-labelledby="duoH">
+  <div class="pics"><img id="duoA" src="img/bar-pendant.webp" width="1300" height="1300" loading="lazy" alt="Gold bar pendant with a sparkling frame holding five stones, hanging from a cherry blossom branch"><img id="duoB" src="img/bar-pendant-2.webp" width="1300" height="1300" loading="lazy" alt="Gold bar pendant with a plain frame holding five stones, hanging from a cherry blossom branch"></div>
+  <div class="txt">
+    <h2 id="duoH">Five stones<br>one bar</h2>
+    <p>A gold-plated pendant with natural gemstones stacked top to bottom. It comes two ways.</p>
+    <div class="switch" role="group" aria-label="Pendant version">
+      <button type="button" aria-pressed="true" data-v="0">Diamond</button><button type="button" aria-pressed="false" data-v="1">Gemstone</button>
+    </div>
+    <p class="price" id="duoP">$125</p>
+    <button class="btn" type="button" id="duoAdd">Add to bag</button>
+  </div>
+</section>
+
+<section class="know" id="know" aria-labelledby="knowH">
+  <h2 id="knowH">Good to know</h2>
+  <div class="qa">
+    <details open><summary>What does shipping cost?</summary><p>Orders over $100 ship free. Under that, you'll see the rate at checkout. Every package includes tracking and insurance.</p></details>
+    <details><summary>How fast will it get here?</summary><p>We ship within two business days with USPS. Standard takes 3 to 4 business days after that, and Economy takes 5 to 8.</p></details>
+    <details><summary>Can I send something back?</summary><p>Yes, within 30 days of delivery, as long as it's unworn and in its original packaging. Custom pieces and sale items are final. Email us first and we'll send you a return label.</p></details>
+    <details><summary>How do I pick a stone?</summary><p>Start with the color you reach for, then think about what it means to you. Many people choose a stone for its symbolism as much as its looks.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p class="mark" aria-hidden="true">Bones &amp; Stones</p>
+  <div class="foot">
+    <form id="news"><label for="email">Hear about new finds first</label><div><input id="email" type="email" autocomplete="email" required placeholder="you@email.com"><button class="btn" type="submit">Sign up</button></div><p id="newsMsg" role="status"></p></form>
+    <nav aria-label="Footer"><a href="#stones">Shop by stone</a><a href="#finds">All jewelry</a><a href="#story">Our story</a></nav>
+    <nav aria-label="Policies"><a href="https://www.bonestones.com/policies/shipping-policy">Shipping policy</a><a href="https://www.bonestones.com/policies/refund-policy">Refund policy</a><a href="https://www.bonestones.com/policies/privacy-policy">Privacy policy</a></nav>
+  </div>
+  <p class="concept">Homepage concept for Bones &amp; Stones, made by <a href="https://corviosystems.com">Corvio</a>. This isn't the live store, so nothing here can be bought.</p>
+</footer>
+
+<dialog id="view" aria-labelledby="vName"><button class="x" type="button" data-close>Close</button><div id="viewBody"></div></dialog>
+<dialog id="bag" aria-labelledby="bagH"><button class="x" type="button" data-close>Close</button><h2 id="bagH">Your bag</h2><div id="bagBody"></div></dialog>
+<script src="data.js"></script>
+<script src="gem.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
