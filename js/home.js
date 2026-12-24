@@ -119,10 +119,10 @@ function maker(raw) {
   if (!verb) {
     if (!/\b(a|an)\b/i.test(pre) && !(/(er|or|ist|ian|smith|wright|man|woman)$/i.test(x) && w.length < 3)) return null;
     const an = /^[aeiou]/i.test(x) ? 'an' : 'a', we = /^we$/i.test(m[1]);
-    return {headline: `You're the ${x}. We build your website.`, lead: ['your site', `${we ? "we're" : "I'm"} ${an} ${x}`]};
+    return {headline: `You're the ${x}. We help you grow.`, lead: ['your site', `${we ? "we're" : "I'm"} ${an} ${x}`]};
   }
   verb = verb.toLowerCase(); const topic = own ? 'your business' : x.length < 17 ? x : 'your site';
-  return {headline: `You ${verb} ${x}. We build your website.`, lead: [topic, `${/^we/i.test(s) ? 'we' : 'I'} ${verb} ${x.replace(/^your /, /^we/i.test(s) ? 'our ' : 'my ')}`]};
+  return {headline: `You ${verb} ${x}. We help you grow.`, lead: [topic, `${/^we/i.test(s) ? 'we' : 'I'} ${verb} ${x.replace(/^your /, /^we/i.test(s) ? 'our ' : 'my ')}`]};
 }
 /* text in, {do, ...} out. Never touches the page. */
 function parse(input, nested) {

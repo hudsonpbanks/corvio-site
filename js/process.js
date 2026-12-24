@@ -34,7 +34,7 @@ d.querySelectorAll('[data-pen]').forEach((box,i)=>{
  });
 });
 const who=d.querySelector('[data-who]'),say=who?.querySelector('[role=status]');
-const fits={you:'“You run it” is your best fit. You type the change, the AI makes it, and you approve it.',we:'“We run it” is your best fit. You text us and we make the change.',no:'“Neither” is your best fit. You own the site, so you can edit it yourself or hire anyone you like.'};
+const fits={you:'“We build it and teach you” is your best fit. You type the change, the AI makes it, and you approve it.',we:'“We grow it for you” is your best fit. We run the site, the posts and the follow-up, and you run the business.',no:'“We just build it” is your best fit. You own the site, so you can edit it yourself or hire anyone you like.'};
 who?.addEventListener('change',e=>{if(fits[e.target.value])say.textContent=fits[e.target.value]});
 const r=who?.querySelector('input:checked');if(r)say.textContent=fits[r.value];
 })();

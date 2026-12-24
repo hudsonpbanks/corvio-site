@@ -98,8 +98,9 @@
 .run a{color:var(--blue);font-weight:500;text-decoration-thickness:.055em;text-underline-offset:.13em;transition:color .15s}
 .fine{margin-top:32px}.trade{margin-top:14px}.trade .link{display:inline-block;padding-block:9px}
 @media(hover:hover){.run a:hover{color:var(--ink)}}
-/* after launch */
-.after{padding-bottom:var(--sec)}
+/* three ways */
+.after{padding-block:clamp(48px,5vw,72px) var(--sec);scroll-margin-top:var(--hdr)}
+.after li.top{background:#2B55F5;color:#fff}
 .after ul{margin-top:clamp(36px,4vw,56px);display:grid;grid-auto-rows:1fr;gap:12px}
 .after li{width:72%;padding:clamp(22px,2.2vw,32px);border-radius:var(--r);background:var(--wash);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:12px 32px;align-items:center}
 .after li:nth-child(2){margin-left:14%}.after li:nth-child(3){margin-left:28%}
@@ -131,7 +132,7 @@
 .acct{margin-left:calc(var(--c)*.2)}.acct:nth-child(2),.acct:nth-child(4){margin-left:calc(var(--c)*.225)}.acct:first-child,.acct:last-child{margin-left:calc(var(--c)*.3)}
 .acct{grid-template-columns:14px max-content max-content}.free .stage{align-content:start;padding-top:24px}
 .run{line-height:1.42}
-.after li:nth-child(n){grid-template-columns:minmax(0,1fr)}
+.after li:nth-child(n){grid-template-columns:minmax(0,1fr);align-content:center}
 }
 @media(min-width:921px) and (max-width:1400px){.left{max-width:54vw}}
 @media(min-width:701px) and (max-width:1200px){.acct:first-child,.acct:last-child{margin-left:calc(var(--c)*.33)}.acct:nth-child(2),.acct:nth-child(4){margin-left:calc(var(--c)*.25)}}
@@ -153,7 +154,7 @@
 .night .hd:has(.mb[open]),.night .mb div{background:#0F1115;color:#F4F6FB!important}
 .night .nav .menu{background:#1C212C;color:#F4F6FB}.night .nav .menu a:hover{background:#2A303D}
 .night .logos img{filter:invert(1)}
-.night .after li{background:#1C212C}
+.night .after li:not(.top){background:#1C212C}
 .night .ft{background:#1C212C;color:#fff}.night .skip:focus{color:#0F1115}
 .low .ft .btn.face,.low .ft .btn.face:hover{background:#fff;color:#0F1115;--ring:#fff}
 .night .faces{--ring:var(--blue)}.night .hero .faces{--ring:var(--cta)}
