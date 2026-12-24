@@ -1,6 +1,6 @@
 const $=s=>document.querySelector(s),shop='https://sywoodworkingllc.com/products/';
 // name, paint, backdrop, light backdrop?, swatch
-const fins=[['Unfinished',null,'#1f3d2b',0,'#dccf9c'],['Clearcoat','#e0bd7c','#1f3d2b',0,'#dcb87a'],['Extra White','#EEEFEA','#33503f',0],['Gray Clouds','#B7B7B2','#294636',0],['Gateway Gray','#B2AC9C','#294636',0],['African Gray','#939899','#1c3627',0],['Homburg Gray','#666D69','#d5d3c8',1],['Slate Tile','#606E74','#cfccc0',1],['Tiki Hut','#826F5E','#d9d6ca',1],['Caribou','#71685f','#cdd6ca',1],['Homestead Brown','#6F5F52','#cbd4c8',1],['Sealskin','#48423C','#a9b7a8',1]];
+const fins=[['Unfinished',null,'#1f3d2b',0,'#dccf9c'],['Clearcoat','#e0bd7c','#1f3d2b',0,'#dcb87a'],['Extra White','#EEEFEA','#33503f',0],['Gray Clouds','#B7B7B2','#294636',0],['Gateway Gray','#B2AC9C','#294636',0],['African Gray','#939899','#1c3627',0],['Homburg Gray','#666D69','#d5d3c8',1],['Slate Tile','#606E74','#cfccc0',1],['Tiki Hut','#826F5E','#d9d6ca',1],['Caribou','#71685f','#cdd6ca',1],['Homestead Brown','#6F5F52','#cbd4c8',1],['Seal Skin','#48423C','#a9b7a8',1]];
 $('#fin').innerHTML=fins.map((f,i)=>`<label><input type="radio" name="fin" value="${i}" aria-label="${f[0]}"${i?'':' checked'}><span style="background:${f[4]||f[1]}"></span></label>`).join('');
 const card=(h,n,p,pos,alt,small)=>`<a class="item" href="${shop+h}"><div class="im"><img src="${h}.webp" loading="lazy" alt="${n} ${alt}" style="object-position:${pos||'50%'}"></div><h3>${n}</h3><p>From $${p}</p>${small?'<small>Preview image</small>':''}</a>`;
 $('#tall').innerHTML=[['the-mission-porch-swing','Mission','379.99','50% 60%'],['the-rollback-porch-swing-cedar','Cedar Grandpa Joe','599.99','50% 60%'],['5-adirondack-porch-swing','Adirondack','491.67','50% 70%']].map(a=>card(...a,'porch swing')).join('');
@@ -26,10 +26,11 @@ function draw(){
   $('#barWhat').textContent=`${size} ft, ${f[0]}`;$('#msg').textContent='';fit();
 }
 nm.addEventListener('input',()=>{
-  used=true;const raw=nm.value,ok=raw.replace(/[^\p{L}\p{M}\p{N} &'\u2019.,:\-+!?]/gu,''),cutTo=[...ok].slice(0,17).join('');
-  nm.dataset.note=ok!==raw?'Letters, numbers and simple punctuation only.':cutTo!==ok?'17 characters is the most that fits.':'';
-  if(cutTo!==raw)nm.value=cutTo;if(nm.dataset.note)$('#nameHelp').textContent=nm.dataset.note;
+  used=true;const raw=nm.value,at=nm.selectionStart,tidy=raw.replace(/[\u2010-\u2015]/g,'-').replace(/[\uFE0F\u200D]/g,''),ok=tidy.replace(/[^\p{L}\p{M}\p{N} &'\u2019.,:\-+!?]/gu,''),cutTo=[...ok].slice(0,17).join('');
+  nm.dataset.note=ok!==tidy?'Letters, numbers and simple punctuation only.':cutTo!==ok?'17 characters is the most that fits.':nm.dataset.note||'';
+  if(cutTo!==raw){nm.value=cutTo;const p=Math.max(0,at-(raw.length-cutTo.length));nm.setSelectionRange(p,p)}if(nm.dataset.note)$('#nameHelp').textContent=nm.dataset.note;
 });
+nm.addEventListener('blur',()=>{nm.dataset.note='';const m=$('#msg').textContent;draw();$('#msg').textContent=m});
 nm.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();nm.blur()}});
 $('#opts').addEventListener('input',draw);
 $('#opts').addEventListener('submit',e=>{e.preventDefault();const t=used?txt():'',s=val('size'),h=val('ceil');
