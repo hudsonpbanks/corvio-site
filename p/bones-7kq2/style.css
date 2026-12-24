@@ -124,13 +124,13 @@ dialog::backdrop{background:rgb(8 30 23/.6);transition:opacity 250ms var(--out)}
 .top nav a:hover,.foot nav a:hover{text-decoration:underline}.tabs button:hover{opacity:1}
 .card .open:hover .alt{opacity:1}.card .open:hover .nm{text-decoration:underline;text-underline-offset:4px}}
 @media(max-width:960px){
-.top nav{position:static;display:none}.bagbtn{margin-left:auto}
+.top{flex-wrap:wrap;height:auto;padding-top:9px;gap:0 16px}.top nav{order:3;flex:1 0 100%;margin:0 calc(var(--gut)*-1);padding:0 var(--gut);gap:22px;overflow-x:auto;scrollbar-width:none;touch-action:pan-x pan-y}.top nav a{flex:none;padding:11px 0 13px;font-size:15.5px}.bagbtn{margin-left:auto}
 .stones{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
 .tabs{grid-column:1/-1;display:flex;gap:26px;overflow-x:auto;margin:0 calc(var(--gut)*-1);padding:6px var(--gut);scrollbar-width:none}
 .tabs button{flex:none;font-size:36px}.tabs button[aria-selected=true]{transform:none}
 .grid{grid-template-columns:repeat(3,minmax(0,1fr))}.foot{grid-template-columns:1fr 1fr}.foot form{grid-column:1/-1}}
 @media(max-width:900px){
-.top{height:64px}.hero{height:auto;max-height:none;min-height:0;display:grid;padding:20px var(--gut) 0}
+.top{height:auto}.hero{height:auto;max-height:none;min-height:0;display:grid;padding:20px var(--gut) 0}
 .hero h1,.pitch,.muse{position:static}.hero h1{font-size:17.1vw;margin-left:-.03em}
 .pitch{display:grid;gap:18px;max-width:none;margin-top:16px;justify-items:start}
 .muse{width:min(calc(100% + var(--gut)*2),660px);max-width:none;height:auto;margin:10px calc(var(--gut)*-1) 0 0;justify-self:end;order:3}
@@ -142,3 +142,5 @@ dialog::backdrop{background:rgb(8 30 23/.6);transition:opacity 250ms var(--out)}
 .duo .txt{order:0}.pics{min-height:0;aspect-ratio:1}
 #viewBody{grid-template-columns:minmax(0,1fr)}.vt{padding-top:26px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition-duration:1ms!important}}
+
+.bar .con{display:inline-block;margin-right:.4em}
