@@ -2,60 +2,78 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>Book a cleaning with Sparkle &amp; Shine ATL (mockup)</title>
+<title>Sparkle &amp; Shine ATL (mockup)</title>
 <meta name="description" content="A booking page mockup by Corvio for Sparkle and Shine ATL.">
-<meta name="theme-color" content="#0d4650">
-<link rel="icon" href="img/logo.webp">
+<meta name="theme-color" content="#06404b">
+<link rel="icon" href="i2/logo.webp">
 <link rel="preload" href="gloock.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="preload" href="i2/vanity-before.webp" as="image">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
-<div role="region" aria-label="About this mockup"><p class="strip">Mockup by Corvio for Sparkle &amp; Shine ATL. It isn't live, and nothing gets sent.</p></div>
-<div class="wrap">
-<main>
-  <header>
-    <img src="img/logo.webp" alt="Sparkle and Shine ATL" width="76" height="76">
-    <p><b>Sparkle &amp; Shine ATL</b><br>House and commercial cleaning<br>Atlanta and Fayette County</p>
-  </header>
-  <form id="f" novalidate>
-    <section aria-labelledby="h1">
-      <h1 id="h1">Tap what needs cleaning.</h1>
-      <p class="sub">These are real homes we cleaned.</p>
-      <div class="rooms" id="rooms"></div>
-      <fieldset class="more"><legend>Anything else?</legend><div class="opts" id="extra"></div></fieldset>
-    </section>
-    <fieldset class="step" id="s-kind"><legend>What kind of clean?</legend>
-      <p class="sub">Standard cleans start at $100. Bigger homes and everything else get a free quote.</p><div class="list" id="kind"></div></fieldset>
-    <fieldset class="step" id="s-town"><legend>Where are you?</legend><div class="opts" id="town"></div></fieldset>
-    <fieldset class="step" id="s-day"><legend>What day would you like?</legend>
-      <p class="sub">We'll write back to confirm it.</p>
-      <div class="days" id="day"></div></fieldset>
-    <section class="step" aria-labelledby="h-you">
-      <h2 id="h-you">Who should we ask for?</h2>
-      <label for="name">First name</label><input id="name" autocomplete="given-name" maxlength="40">
-      <label for="phone">Phone number</label><input id="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20">
-      <label for="note">Anything we should know? <span>Pets, parking, how many bedrooms</span></label><textarea id="note" rows="2" maxlength="240"></textarea>
-    </section>
-    <p id="err" role="alert"></p>
-  </form>
+<div class="strip" role="region" aria-label="About this mockup">Mockup by Corvio. Nothing gets sent.</div>
+<header class="top">
+  <a class="brand" href="#top"><img src="i2/logo.webp" alt="" width="48" height="48"><span>Sparkle &amp; Shine ATL</span></a>
+  <a class="btn small" href="#book">Book a cleaning</a>
+</header>
+<main id="top">
+  <section class="hero" id="wipe" aria-labelledby="h1">
+    <div class="say">
+      <h1 id="h1"><span id="head">Go ahead,<br>wipe it.</span></h1>
+      <p id="lead">That's a real bathroom we cleaned. Rub the screen.</p>
+      <a class="btn wide" href="#book">Book a cleaning</a>
+      <button type="button" id="auto">Or watch us do it</button>
+    </div>
+    <div class="wipe" id="pic">
+      <img src="i2/vanity-after.webp" width="1500" height="1875" alt="The same bathroom after we cleaned it, with a clear counter and a bare floor">
+      <div id="stars" aria-hidden="true"></div>
+    </div>
+    <canvas id="mess" role="img" aria-label="A grimy page with a bathroom covered in bottles, trash and towels"></canvas>
+    <canvas id="suds" aria-hidden="true"></canvas>
+  </section>
+
+  <section class="kinds" aria-labelledby="h2k">
+    <h2 id="h2k">What do you need?</h2>
+    <ul id="kinds"></ul>
+  </section>
+
+  <section class="work" aria-labelledby="h2w">
+    <div class="cmp" id="cmp">
+      <div class="lay"><img id="ca" src="i2/vanity-after.webp" width="1500" height="1875" alt="Bathroom after cleaning" loading="lazy"></div>
+      <div class="lay" id="lb"><img id="cb" src="i2/vanity-before.webp" width="1500" height="1875" alt="Bathroom before cleaning" loading="lazy"></div>
+      <i></i>
+      <input type="range" id="cr" min="0" max="100" value="52" aria-label="Slide between before and after">
+      <span class="l">Before</span><span class="r">After</span>
+    </div>
+    <div class="worksay">
+      <h2 id="h2w">Same room,<br>cleaned.</h2>
+      <p>Tap a job to see it up close.</p>
+      <div class="jobs" id="jobs" role="group" aria-label="What we did in this room"></div>
+      <div class="pick" id="pick" role="group" aria-label="Pick a room"></div>
+    </div>
+  </section>
+
+  <section class="book" id="book" aria-labelledby="h2b">
+    <div class="booksay"><h2 id="h2b">Book it like a text.</h2><p>Tap your answers. It takes about a minute.</p></div>
+    <div class="chat">
+      <div class="chead"><img src="i2/logo.webp" alt="" width="44" height="44"><p><b>Sparkle &amp; Shine</b><br>Atlanta and Fayette County</p></div>
+      <div id="log" role="log" aria-live="polite" aria-label="Your booking"></div>
+      <form id="ask" novalidate></form>
+    </div>
+  </section>
+
+  <section class="towns" aria-label="Where we work">
+    <p>We come to Peachtree City, Fayetteville, Newnan, Tyrone, Fairburn, Palmetto, Union City and College Park.</p>
+  </section>
 </main>
-<aside id="msg" aria-labelledby="h-msg">
-  <h2 id="h-msg">Your message to us</h2>
-  <p class="sub" id="hint">It writes itself while you tap.</p>
-  <div class="bubble" id="bubble" aria-live="polite"></div>
-  <button type="submit" form="f" class="send" id="send">Send it</button>
-  <div class="done" id="done" tabindex="-1" hidden>
-    <p><b>Nothing was sent. This is a mockup.</b></p>
-    <p>On the real page, that whole message lands on Sparkle &amp; Shine's phone. They write back with a price and a time.</p>
-    <button type="button" id="again">Start over</button>
-  </div>
-</aside>
-</div>
-<div class="bar" id="bar" role="region" aria-label="Your message" hidden><span id="barText"></span><a href="#msg">See your message</a></div>
-<footer><p>See more of our work on Instagram, <a href="https://www.instagram.com/sparkleshineatl/">@sparkleshineatl</a></p><p>Mockup made by <a href="https://corviosystems.com/">Corvio</a></p></footer>
-<noscript><p class="strip">This mockup needs JavaScript turned on.</p></noscript>
-<script src="app.js"></script>
+<footer>
+  <img src="i2/logo.webp" alt="Sparkle and Shine ATL" width="120" height="120" loading="lazy">
+  <p><a href="https://www.instagram.com/sparkleshineatl/">See more on Instagram</a></p>
+  <p class="by">Mockup by <a href="https://corviosystems.com/">Corvio</a></p>
+</footer>
+<a class="btn dock" id="dock" href="#book">Book a cleaning</a>
+<script src="app.js?v=2"></script>
 </body>
 </html>
