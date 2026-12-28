@@ -159,3 +159,11 @@
 .shots b{display:block;font-size:clamp(18px,1.6vw,22px);font-weight:500;line-height:1.25;letter-spacing:-.025em}.shots span{display:block;margin-top:4px;font-size:16px;color:var(--mute)}
 .shots figcaption{margin-top:20px;font-size:16px;color:var(--mute)}
 @media(min-width:921px){.sv-shoot .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:6vw;align-items:center}.shots{margin:0}}
+
+/* checkups and training */
+.sv-help{padding-block:var(--sec)}
+.sv-help h2{margin-bottom:22px}.sv-help .lede{margin-bottom:18px}
+.sv-help .copy{max-width:34em}.sv-help .copy p+p{margin-top:14px}
+.helps{margin-top:44px;display:grid;gap:32px}.helps h3{color:var(--blue)}.helps p{margin-top:8px;max-width:34em}
+.sv-help+.sv-no{padding-top:var(--sec)}
+@media(min-width:921px){.sv-help .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);column-gap:6vw;align-items:start}.helps{margin:0;grid-template-columns:1fr 1fr;gap:44px 4vw}}
