@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Book a cleaning with Sparkle &amp; Shine ATL (mockup)</title>
+<meta name="description" content="A booking page mockup by Corvio for Sparkle and Shine ATL.">
+<meta name="theme-color" content="#0d4650">
+<link rel="icon" href="img/logo.webp">
+<link rel="preload" href="gloock.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div role="region" aria-label="About this mockup"><p class="strip">Mockup by Corvio for Sparkle &amp; Shine ATL. It isn't live, and nothing gets sent.</p></div>
+<div class="wrap">
+<main>
+  <header>
+    <img src="img/logo.webp" alt="Sparkle and Shine ATL" width="76" height="76">
+    <p><b>Sparkle &amp; Shine ATL</b><br>House and commercial cleaning<br>Atlanta and Fayette County</p>
+  </header>
+  <form id="f" novalidate>
+    <section aria-labelledby="h1">
+      <h1 id="h1">Tap what needs cleaning.</h1>
+      <p class="sub">These are real homes we cleaned.</p>
+      <div class="rooms" id="rooms"></div>
+      <fieldset class="more"><legend>Anything else?</legend><div class="opts" id="extra"></div></fieldset>
+    </section>
+    <fieldset class="step" id="s-kind"><legend>What kind of clean?</legend>
+      <p class="sub">Standard cleans start at $100. Bigger homes and everything else get a free quote.</p><div class="list" id="kind"></div></fieldset>
+    <fieldset class="step" id="s-town"><legend>Where are you?</legend><div class="opts" id="town"></div></fieldset>
+    <fieldset class="step" id="s-day"><legend>What day would you like?</legend>
+      <p class="sub">We'll write back to confirm it.</p>
+      <div class="days" id="day"></div></fieldset>
+    <section class="step" aria-labelledby="h-you">
+      <h2 id="h-you">Who should we ask for?</h2>
+      <label for="name">First name</label><input id="name" autocomplete="given-name" maxlength="40">
+      <label for="phone">Phone number</label><input id="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20">
+      <label for="note">Anything we should know? <span>Pets, parking, how many bedrooms</span></label><textarea id="note" rows="2" maxlength="240"></textarea>
+    </section>
+    <p id="err" role="alert"></p>
+  </form>
+</main>
+<aside id="msg" aria-labelledby="h-msg">
+  <h2 id="h-msg">Your message to us</h2>
+  <p class="sub" id="hint">It writes itself while you tap.</p>
+  <div class="bubble" id="bubble" aria-live="polite"></div>
+  <button type="submit" form="f" class="send" id="send">Send it</button>
+  <div class="done" id="done" tabindex="-1" hidden>
+    <p><b>Nothing was sent. This is a mockup.</b></p>
+    <p>On the real page, that whole message lands on Sparkle &amp; Shine's phone. They write back with a price and a time.</p>
+    <button type="button" id="again">Start over</button>
+  </div>
+</aside>
+</div>
+<div class="bar" id="bar" role="region" aria-label="Your message" hidden><span id="barText"></span><a href="#msg">See your message</a></div>
+<footer><p>See more of our work on Instagram, <a href="https://www.instagram.com/sparkleshineatl/">@sparkleshineatl</a></p><p>Mockup made by <a href="https://corviosystems.com/">Corvio</a></p></footer>
+<noscript><p class="strip">This mockup needs JavaScript turned on.</p></noscript>
+<script src="app.js"></script>
+</body>
+</html>
