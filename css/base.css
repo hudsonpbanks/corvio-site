@@ -66,3 +66,5 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;to
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 .btn.line{white-space:normal;overflow-wrap:anywhere;text-align:center}
+/* long menus go two across so they fit a short laptop screen */
+@media(min-width:921px){.nav .menu:has(>:nth-child(10)){width:600px;display:grid;grid-template-columns:1fr 1fr}.nav .menu:has(>:nth-child(10)) .all{grid-column:1/-1}}
