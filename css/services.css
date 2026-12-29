@@ -183,3 +183,6 @@
 .case .note{margin-top:20px}
 @media(min-width:721px){.p4{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.2vw,18px)}}
 @media(min-width:921px){.sv-soc .copy{display:grid;grid-template-columns:1fr 1fr;column-gap:7vw}.sv-soc .copy>div+div{margin-top:8px}}
+
+.case-t p+p{margin-top:8px}
+.case-t+.p4{margin-top:24px}.case .p4 img{box-shadow:0 0 0 1px rgb(15 17 21/.08)}

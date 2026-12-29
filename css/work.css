@@ -109,3 +109,18 @@
 .insta article p{margin:16px 0 0;max-width:20em}
 @media(min-width:561px){.insta .wrap{grid-template-columns:1fr 1fr;column-gap:clamp(32px,4vw,56px)}.insta-t{grid-column:1/-1}}
 @media(min-width:1080px){.insta .wrap{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* strips of posts: a grid on a computer, a row you swipe on a phone */
+.strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,1vw,14px);margin-top:28px;padding:0;list-style:none}
+.strip img{display:block;width:100%;height:auto;border-radius:10px}
+.peak-more{padding-bottom:var(--sec)}
+.peak-book img{border-radius:var(--r)}
+.peak-book figcaption{margin-top:12px;font-size:15px;color:var(--mute)}
+.peak-ig{margin-top:clamp(48px,6vw,88px)}
+.peak-ig h3,.ads h3{font-size:clamp(25.2px,2.16vw,31.68px);line-height:1.15;letter-spacing:-.035em;font-weight:600}
+.peak-ig p,.ads p{margin-top:12px;max-width:38em}
+.ads{border-top:1px solid #2A2C31;padding-block:clamp(48px,6vw,88px)}
+.ads .link{color:#fff}
+@media(max-width:760px){.strip{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut);scroll-padding-inline:var(--gut);scrollbar-width:none}.strip::-webkit-scrollbar{display:none}.strip li{flex:0 0 56%;scroll-snap-align:start}}
+.peak .peak-book picture{padding-left:0}
+.peak .strip img{box-shadow:0 0 0 1px rgb(15 17 21/.1)}

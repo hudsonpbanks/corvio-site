@@ -166,3 +166,7 @@
 @media(scripting:none){.needjs{display:none!important}}
 .night .tc-g,.night .tc-l li{--wash:#EEF1FE;--ink:#0F1115;color:#0F1115}
 .tc{padding-block:clamp(36px,4vw,56px) var(--sec)}
+
+.peak-posts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.2vw,18px);margin-top:clamp(36px,4vw,56px);padding:0;list-style:none}
+.peak-posts img{display:block;width:100%;height:auto;border-radius:10px}
+@media(max-width:700px){.peak-posts{grid-template-columns:1fr 1fr}}
