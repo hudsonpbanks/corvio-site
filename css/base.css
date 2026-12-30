@@ -53,6 +53,7 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;to
 .ft .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .ft .by{margin-top:22px;color:#B9BFCC;font-size:16px;text-wrap:balance}.ft .by a{color:#fff}
 .ft nav{display:flex;flex-wrap:wrap;gap:0 28px;margin-top:clamp(52px,6vw,80px)}.ft nav:first-child{margin-top:0}.ft nav a{display:flex;align-items:center;min-height:44px;text-decoration:none}
+.ft .soc{display:flex;gap:4px;margin:22px 0 0 -11px;padding:0;list-style:none}.ft .soc a{display:grid;place-items:center;width:46px;height:46px;border-radius:99px;color:#fff}.ft .soc svg{width:24px;height:24px}@media(hover:hover){.ft .soc a:hover{background:rgb(255 255 255/.12)}}
 .ft .end{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;margin-top:24px;font-size:15px;color:#B9BFCC}
 @media(hover:hover){.ft nav a:hover{text-decoration:underline}}
 @media(max-width:920px){
