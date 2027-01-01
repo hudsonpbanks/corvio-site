@@ -9,7 +9,7 @@ const tall=()=>innerWidth/innerHeight<.8,key=()=>(win?'w':K)+(tall()?'p':'d'),be
 let N=beats().length,set=key();const src=f=>`film/c/${set}/${f}.mp4`;
 // ---- clips are fetched whole before they're needed, the next ones first
 const blob={},get=f=>{const u=src(f);return blob[u]||(blob[u]=fetch(u).then(r=>r.ok?r.blob():Promise.reject()).then(b=>URL.createObjectURL(b)).catch(e=>{delete blob[u];throw e}))};
-const ahead=()=>{if(calm)return;const q=[];if(at<N)q.push('f'+at);if(at+1<N)q.push('f'+(at+1));if(at>0)q.push('b'+(at-1));if(at>=N-1&&LOOP)q.push('loop');if(save)q.length=Math.min(1,q.length);q.reduce((p,f)=>p.then(()=>get(f).catch(()=>{})),Promise.resolve())};
+const ahead=()=>{if(calm)return;const q=[];if(at<N)q.push('f'+at);if(at+1<N)q.push('f'+(at+1));if(at>0)q.push('b'+(at-1));if(at>=N-1&&LOOP&&!win)q.push('loop');if(save)q.length=Math.min(1,q.length);q.reduce((p,f)=>p.then(()=>get(f).catch(()=>{})),Promise.resolve())};
 const LOOP=K===''||K==='in';
 // ---- two players take turns; the one behind gets ready while the other holds its last picture
 const V=[0,1].map(()=>{const v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.disableRemotePlayback=true;v.tabIndex=-1;v.setAttribute('aria-hidden','true');v.className='film-v';pic.after(v);return v});
