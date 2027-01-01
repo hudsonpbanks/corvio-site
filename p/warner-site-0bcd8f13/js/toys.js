@@ -1,13 +1,12 @@
-// The cut-open valve and backflow preventer: rendered frames, played forward on a tap.
-(()=>{const still=matchMedia('(prefers-reduced-motion:reduce)').matches,FPS=24;
-const SEQ={valve:{open:79,run:24,close:99,grit:67,leak:24},pvb:{flow:24,drop:51,air:24,back:51}};
-const cache={};const load=(d,s)=>cache[d+s]||(cache[d+s]=clip(d+'-'+s,SEQ[d][s],()=>[...Array(SEQ[d][s])].map((_,i)=>`film/${d}/${s}-${String(i).padStart(2,'0')}.webp`)));
-document.querySelectorAll('[data-toy]').forEach(t=>{const d=t.dataset.toy,cv=t.querySelector('canvas'),cx=cv.getContext('2d'),im=t.querySelector('img'),say=t.querySelector('[data-say]'),on=t.querySelector('[data-on]'),gr=t.querySelector('[data-grit]');let tok=0,seen=false,st='shut',cur=null;
-const draw=m=>{cx.clearRect(0,0,1000,750);cx.drawImage(m,0,0,1000,750);cur=m;im.style.display='none'};
-// notes: words that change at a given frame
-const play=async(s,{loop=false,rate=1,notes={}}={})=>{const k=++tok,F=load(d,s);if(!await F.ready(0).then(()=>1,()=>0)||k!==tok)return false;if(d==='valve')setTimeout(()=>{if(k===tok)lift({open:1,run:1,close:0,grit:.32,leak:.32}[s])},{open:1400,close:2600,grit:1500}[s]||0);if(still){Object.values(notes).forEach(n=>say.textContent=n);const e=loop?0:F.n-1;await F.ready(e,-1);draw(F.at(e,-1));return true}return new Promise(res=>{const t0=performance.now();let last=-1,said=-1;const go=n=>{if(k!==tok)return res(false);let i=Math.floor((n-t0)/1000*FPS*(loop?1:2)*rate);if(loop)i%=F.n;else if(i>=F.n){const e=F.at(F.n-1);if(!e)return requestAnimationFrame(go);draw(e);return res(true)}if(i!==last){const m=F.at(i,1,loop);if(m||!seen){last=i;if(m&&seen)draw(m)}if(!loop)for(const k in notes)if(+k*2<=i&&+k>said){said=+k;say.textContent=notes[k]}}requestAnimationFrame(go)};requestAnimationFrame(go)})};
+// The cut-open valve and backflow preventer: short videos, played on a tap.
+(()=>{const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.querySelectorAll('[data-toy]').forEach(t=>{const d=t.dataset.toy,im=t.querySelector('img'),say=t.querySelector('[data-say]'),on=t.querySelector('[data-on]'),gr=t.querySelector('[data-grit]');t.querySelector('canvas')?.remove();const poster=im,S=player(t.querySelector('.toy-s'),im),u=s=>`film/c/${d}/${s}.mp4`;let seen=false,begun=false,st='shut',tok=0;
+// notes: words that change at a given moment, counted in 24ths of a second of the real thing
+const play=async(s,{loop=false,rate=1,notes={}}={})=>{const k=++tok;begun=true;if(d==='valve')setTimeout(()=>{if(k===tok)lift({open:1,run:1,close:0,grit:.32,leak:.32}[s])},still?0:{open:1400,close:2600,grit:1500}[s]||0);
+const all=()=>Object.values(notes).forEach(n=>say.textContent=n);if(still){all();await S.still(`film/c/${d}/${s}.jpg`);poster.classList.add('off');return k===tok}
+let said=-1;const r=await S.play(u(s),{loop,tick:c=>{poster.classList.add('off');for(const n in notes)if(+n<=c*24*rate&&+n>said){said=+n;say.textContent=notes[n]}}});if(r==='gone'||k!==tok)return false;if(!r){all();await S.still(`film/c/${d}/${s}.jpg`)}poster.classList.add('off');return k===tok};
 const hold=s=>still?0:play(s,{loop:true});
-new IntersectionObserver(e=>{const was=seen;seen=e[0].isIntersecting;if(seen&&!was&&!cur){if(d==='pvb')hold('flow');else load(d,'open').load().catch(()=>{})}},{rootMargin:'250px'}).observe(t);
+new IntersectionObserver(e=>{const was=seen;seen=e[0].isIntersecting;S.seen(seen);if(seen&&!was&&!begun){if(d==='pvb')hold('flow');else if(!still)S.get(u('open')).then(()=>S.get(u('run'))).catch(()=>{})}},{rootMargin:'250px'}).observe(t);
 const lift=k=>t.querySelector('[data-disc]')?.setAttribute('transform',`translate(0,${-34*k})`);const press=(b,o)=>{b.disabled=false;b.textContent=o};
 if(d==='valve'){
 on.addEventListener('click',async()=>{if(st==='shut'||st==='grit'){st='busy';press(on,'Turn it off');gr.hidden=true;if(await play('open',{rate:.55,notes:{0:'The timer sends a little power up the wire.',6:'It lifts a plunger off a tiny door. That is all the power does.',13:'The water on top sneaks out through that door.',22:'Now the water below wins. The disc lifts and the sprinklers come on.'}})){st='open';hold('run')}}
