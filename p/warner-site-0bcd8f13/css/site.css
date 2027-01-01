@@ -322,6 +322,10 @@ footer svg{fill:currentColor}footer .m{width:84px;height:84px;color:var(--ice)}f
 @media (min-width:981px){.film-h.one{max-width:calc(100vw - var(--g)*2 - 200px)}.film-h.one h1{font-size:min(5vw,11vh)}.film-h.one p{max-width:none}.film-h.card{background:#fff;padding:clamp(18px,3vh,30px) clamp(20px,2.2vw,34px);border-radius:4px;max-width:min(46vw,680px)}.film-h.card h1{font-size:min(4.2vw,8.6vh)}.film-h.card p{max-width:27em}}
 @media (max-width:980px){.film-h.card{top:auto;bottom:16px;left:var(--g);right:var(--g);background:#fff;padding:18px 18px 20px;border-radius:4px}.film-h.card h1{font-size:clamp(2rem,9.4vw,3.2rem)}}
 
+/* the tour's video clips sit on top of the first picture. Only the one that is playing shows. */
+.film{height:calc(100svh + 6*64svh)}.film-i{height:calc(100svh + 8*64svh)}
+.film-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none;transform:translateZ(0)}.film-v.on{opacity:1}.film-st{z-index:1;transition:opacity .3s ease}.film-h,.beat{z-index:3}
+.film-in.load:after{content:"";position:absolute;z-index:4;right:22px;top:84px;width:26px;height:26px;border-radius:50%;border:3px solid #fff;border-top-color:transparent;animation:spinr .8s linear infinite}@keyframes spinr{to{transform:rotate(360deg)}}
 /* the tour buttons on each 3D film */
 .film-in{-webkit-user-select:none;user-select:none;cursor:grab}.film-in.drag{cursor:grabbing}.film-in img{-webkit-user-drag:none}
 .film-in{touch-action:pan-y pinch-zoom}.film-in a,.film-in button{touch-action:pan-y pinch-zoom}.film-in img,.film-in canvas{-webkit-touch-callout:none}
