@@ -1,10 +1,10 @@
 // The 3D tour. Every step is a short, ordinary video clip, so the phone plays it the way it plays any video. Nothing is drawn by hand while it moves.
-// Buttons, swipes and scrolling all just pick a stop; the picture then plays to it.
+// Buttons and swipes pick a stop and the picture plays to it. Scrolling only ever moves the page.
 document.querySelectorAll('[data-film]').forEach(el=>{
 const K=el.dataset.film||'',calm=matchMedia('(prefers-reduced-motion:reduce)').matches,save=navigator.connection?.saveData,box=el.querySelector('.film-in'),skip=el.querySelector('.film-skip'),pic=box.querySelector('picture'),snow=el.querySelector('[data-snow]');
 box.querySelector('canvas:not([data-snow])')?.remove();
 const [START,END]={'':["What's under the grass?",'See a real yard'],in:['How does one go in?','What happens next'],w:['What does ice do to a pipe?','See the dates'],dr:['How do we fix a wet yard?','See a real one']}[K];
-let win=false,at=0,want=0,busy=false,ver=0,top=0,len=1,stick=64;
+let win=false,at=0,want=0,busy=false,ver=0;
 const tall=()=>innerWidth/innerHeight<.8,key=()=>(win?'w':K)+(tall()?'p':'d'),beats=()=>[...el.querySelectorAll('[data-beat]')].filter(b=>b.dataset.w===undefined||(b.dataset.w==='1')===win);
 let N=beats().length,set=key();const src=f=>`film/c/${set}/${f}.mp4`;
 // ---- clips are fetched whole before they're needed, the next ones first
@@ -31,23 +31,16 @@ if(!v){at+=d;await fade(at);if(me!==ver)return;continue}
 now=v;v.playbackRate=Math.abs(want-at)>1?1.8:1;const how=await ended(v);now=null;if(me!==ver)return;at+=d;if(how==='turn')off=Math.max(0,v.duration-v.currentTime);ahead()}
 busy=false;about=false;dir=0;cap(at);draw();if(at===N&&LOOP&&!calm&&!win)play('loop',{loop:true}).catch(()=>{})};
 const go=i=>{want=Math.max(0,Math.min(N,i));draw();if(now){about=(want-(at+dir))*dir<0;if(Math.abs(want-at)>1)now.playbackRate=1.8}run()};
-// ---- the page: each stop owns a stretch of scrolling
-const size=()=>{stick=parseFloat(getComputedStyle(box).top)||0;const r=el.getBoundingClientRect();top=r.top+scrollY;len=Math.max(1,r.height-innerHeight)};
-const mid=i=>i<=0?0:i>=N?1:(i+.5)/(N+1),where=()=>{const u=(scrollY-top)/len;return u<=0?0:Math.min(N,Math.floor(u*(N+1)))};
-let mute=0;const sync=i=>{mute=performance.now()+120;const y=i?top+mid(i)*len:Math.min(scrollY,top);if(i&&scrollY<top-1)flush(y);else scrollTo({top:y,behavior:'instant'})};
-// bring the picture flush under the header first, gently, then the jump to the stop's place can't be seen
-let fl=0;const flush=y=>{cancelAnimationFrame(fl);const a=scrollY,t0=performance.now(),f=t=>{const p=Math.min(1,(t-t0)/420),e=1-(1-p)**3;mute=performance.now()+120;scrollTo({top:a+(top-a)*e,behavior:'instant'});if(p<1)fl=requestAnimationFrame(f);else{fl=0;scrollTo({top:y,behavior:'instant'})}};if(calm)scrollTo({top:y,behavior:'instant'});else fl=requestAnimationFrame(f)};
-let sr=0;const onscroll=()=>{sr=0;const l=Math.max(0,Math.round(top-stick-Math.max(0,scrollY)));if(l!==lift){lift=l;box.style.setProperty('--lift',l+'px')}if(fl||performance.now()<mute)return;const w=where();if(w!==want)go(w)};let lift=-1;
-addEventListener('scroll',()=>{if(!sr)sr=requestAnimationFrame(onscroll)},{passive:true});
-for(const e of['touchstart','wheel'])addEventListener(e,()=>{if(fl){cancelAnimationFrame(fl);fl=0}},{passive:true});
+// ---- the page just scrolls. Only a tap brings the picture flush under the header, if part of it is off the screen.
+const snap=()=>{const r=box.getBoundingClientRect(),s=document.querySelector('.top')?.offsetHeight||64,foot=document.querySelector('.bar'),low=innerHeight-(foot&&getComputedStyle(foot).display!=='none'?foot.offsetHeight:0);if(r.top<s-6||r.bottom>low+6)scrollBy({top:r.top-s,behavior:calm?'instant':'smooth'})};
 // ---- buttons
 const ar=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`,RT=ar('M9 5l7 7-7 7'),LT=ar('M15 5l-7 7 7 7');const d=document.createElement('div');d.className='tour';
 d.innerHTML=`<button type="button" class="tour-go"><span>${START}</span><b>Show me${RT}</b></button><div class="tour-nav" role="group" aria-label="Tour"><div class="tour-p" aria-hidden="true"></div><button type="button" class="tour-back">${LT}Back</button><span class="tour-n"></span><button type="button" class="tour-next"><span>Next</span>${RT}</button></div><p class="sr" aria-live="polite"></p>`;box.append(d);
 const q=s=>d.querySelector(s),go0=q('.tour-go'),nav=q('.tour-nav'),bar=q('.tour-p'),bk=q('.tour-back'),nx=q('.tour-next'),num=q('.tour-n'),say=q('.sr');let cnt=0;
-const draw=()=>{const on=want>0;if(on!==d.classList.contains('going')){const f=d.contains(document.activeElement);d.classList.toggle('going',on);el.classList.toggle('touring',on);el.classList.toggle('deep',on);if(f)(on?nx:go0).focus({preventScroll:true})}
+const draw=()=>{const on=want>0,out=on||at>0;el.classList.toggle('touring',out);el.classList.toggle('deep',out);if(on!==d.classList.contains('going')){const f=d.contains(document.activeElement);d.classList.toggle('going',on);if(f)(on?nx:go0).focus({preventScroll:true})}
 if(cnt!==N){cnt=N;bar.innerHTML='<i></i>'.repeat(N)}[...bar.children].forEach((x,j)=>x.classList.toggle('was',j<want));num.textContent=`${Math.max(1,want)} of ${N}`;nav.classList.toggle('tour-end',want===N);nx.firstChild.textContent=want===N?END:'Next';const sk=on&&want<N;el.style.setProperty('--sk',sk?1:0);el.style.setProperty('--skv',sk?'visible':'hidden')};
 const tell=i=>{const b=beats()[i-1];say.textContent=b?[...b.querySelectorAll('h2,p')].map(n=>n.textContent).join(' '):''};
-const step=n=>{const i=Math.max(0,Math.min(N,want+n));size();go(i);sync(i);tell(i)};
+const step=n=>{const i=Math.max(0,Math.min(N,want+n));go(i);snap();tell(i)};
 go0.addEventListener('click',()=>step(1));bk.addEventListener('click',()=>step(-1));nx.addEventListener('click',()=>{if(want===N){const t=skip&&document.querySelector(skip.getAttribute('href'));t?.scrollIntoView({behavior:calm?'auto':'smooth'})}else step(1)});
 d.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}});
 // ---- a sideways swipe is one stop, left goes on, right goes back. A tap on the yard starts it.
@@ -62,5 +55,5 @@ sb.forEach(b=>b.addEventListener('click',()=>season(b.dataset.season==='winter')
 // ---- falling snow, only over the wide shots
 let F=[],fr=0,seen=true;const flakes=()=>{if(calm||!snow||fr)return;const c=snow.getContext('2d'),D=Math.min(devicePixelRatio||1,1.5);let w=0,h=0,last=0;const stepf=t=>{if(!win||!seen){fr=0;c.clearRect(0,0,w,h);return}fr=requestAnimationFrame(stepf);const dt=Math.min(.05,(t-last)/1000||.016);last=t;if(w!==Math.round(snow.clientWidth*D)){w=snow.width=Math.round(snow.clientWidth*D);h=snow.height=Math.round(snow.clientHeight*D);F=Array.from({length:Math.min(140,Math.round(w/8))},()=>({x:Math.random(),y:Math.random(),z:.35+Math.random()*.65,a:Math.random()*6}))}c.clearRect(0,0,w,h);if(!(at===0||at===1||at===N)||busy)return;c.fillStyle='#fff';for(const f of F){f.a+=dt*1.2;f.y=(f.y+dt*(.055+.1*f.z))%1;f.x=(f.x+dt*(.012+Math.sin(f.a)*.014)*f.z+1)%1;const k=f.y<.62?1:Math.max(0,1-(f.y-.62)/.22);if(k<=0)continue;c.globalAlpha=k*(.45+.5*f.z);c.beginPath();c.arc(f.x*w,f.y*h,(1+2.1*f.z*f.z)*D,0,7);c.fill()}c.globalAlpha=1};fr=requestAnimationFrame(stepf)};
 let near=false;new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen&&!near){near=true;setTimeout(ahead,document.readyState==='complete'?0:900)}if(!seen)V.forEach(v=>v.loop&&v.pause());else if(front>=0&&V[front].loop)V[front].play().catch(()=>{});if(seen&&win)flakes()},{rootMargin:'100px'}).observe(el);
-let rw=innerWidth;addEventListener('resize',()=>{size();if(innerWidth===rw)return;rw=innerWidth;if(key()!==set){set=key();ver++;now=null;busy=false;off=0;about=false;at=want;fade(at).then(()=>{cap(at);ahead()})}});addEventListener('load',()=>{size();onscroll()});if(window.ResizeObserver)new ResizeObserver(size).observe(document.body);size();cap(0);draw();onscroll();
+let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth===rw)return;rw=innerWidth;if(key()!==set){set=key();ver++;now=null;busy=false;off=0;about=false;at=want;fade(at).then(()=>{cap(at);ahead()})}});cap(0);draw();
 el.tour={get at(){return at},get busy(){return busy},go:step}});
