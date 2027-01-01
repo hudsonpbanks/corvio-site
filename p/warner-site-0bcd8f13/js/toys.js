@@ -1,7 +1,7 @@
 // The cut-open valve and backflow preventer: rendered frames, played forward on a tap.
 (()=>{const still=matchMedia('(prefers-reduced-motion:reduce)').matches,FPS=24;
 const SEQ={valve:{open:79,run:24,close:99,grit:67,leak:24},pvb:{flow:24,drop:51,air:24,back:51}};
-const cache={};const load=(d,s)=>cache[d+s]||(cache[d+s]=seq([...Array(SEQ[d][s])].map((_,i)=>`film/${d}/${s}-${String(i).padStart(2,'0')}.webp`)));
+const cache={};const load=(d,s)=>cache[d+s]||(cache[d+s]=clip(d+'-'+s,SEQ[d][s],()=>[...Array(SEQ[d][s])].map((_,i)=>`film/${d}/${s}-${String(i).padStart(2,'0')}.webp`)));
 document.querySelectorAll('[data-toy]').forEach(t=>{const d=t.dataset.toy,cv=t.querySelector('canvas'),cx=cv.getContext('2d'),im=t.querySelector('img'),say=t.querySelector('[data-say]'),on=t.querySelector('[data-on]'),gr=t.querySelector('[data-grit]');let tok=0,seen=false,st='shut',cur=null;
 const draw=m=>{cx.clearRect(0,0,1000,750);cx.drawImage(m,0,0,1000,750);cur=m;im.style.display='none'};
 // notes: words that change at a given frame

@@ -4,8 +4,8 @@ const btns=[...el.querySelectorAll('[data-go]')],rows=[...el.querySelectorAll('.
 // dots on the yard itself, placed on the picture and not the box, so they land right at any size
 const P={geyser:[.953,.675],stuck:[.593,.70],soggy:[.472,.70],dry:[.80,.54]},stage=el.querySelector('.fix-s');for(const k in P){const b=document.createElement('button');b.type='button';b.tabIndex=-1;b.dataset.pin=k;pins.append(b)}
 new ResizeObserver(()=>{const W=stage.clientWidth,H=stage.clientHeight,s=Math.max(W/1440,H/810);[...pins.children].forEach(b=>{const[x,y]=P[b.dataset.pin],l=(W-1440*s)*.62+x*1440*s,t=(H-810*s)*.5+y*810*s;b.style.left=l+'px';b.style.top=t+'px';b.hidden=l<20||l>W-20})}).observe(stage);
-const small=innerWidth<700||(+(()=>{try{return sessionStorage.tier}catch{}})()||0)>1||(navigator.deviceMemory||8)<=2;const f=(k,i)=>window.noavif?`film/old/fix/${k}-${i}.webp`:`film/fix/${small?'s/':''}${k}-${i}.avif`,z=i=>String(i).padStart(2,'0'),lite=calm||save;
-const get=k=>C[k]||(C[k]={F:seq(lite?[f(k,z(N))]:[...Array(N)].map((_,i)=>f(k,z(i+1)))),L:!lite&&LOOP[k]?seq([...Array(LOOP[k])].map((_,i)=>f(k,'r'+z(i)))):null});
+const small=innerWidth<700||(+(()=>{try{return sessionStorage.tier}catch{}})()||0)>1||(navigator.deviceMemory||8)<=2;const f=(k,i)=>`film/old/fix/${k}-${i}.webp`,z=i=>String(i).padStart(2,'0'),lite=calm||save;
+const sm=small?'-s':'';const get=k=>C[k]||(C[k]={F:lite?seq([f(k,z(N))]):clip('fix-'+k+sm,N,()=>[...Array(N)].map((_,i)=>f(k,z(i+1)))),L:!lite&&LOOP[k]?clip('fix-'+k+'-r'+sm,LOOP[k],()=>[...Array(LOOP[k])].map((_,i)=>f(k,'r'+z(i)))):null});
 const draw=m=>{if(cv.width!==m.width){cv.width=m.width;cv.height=m.height}cx.drawImage(m,0,0);cv.hidden=false};
 const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
 const run=(S,a,b,ms,k)=>new Promise(r=>{let t0=0;const go=t=>{if(k!==tok)return r(false);t0||=t;const u=Math.min(1,(t-t0)/ms),i=Math.round(a+(b-a)*ease(u));at=i;const m=i>0&&S.F.at(i-1,b>a?1:-1);if(m)draw(m);else if(i<=0)cv.hidden=true;if(u<1||i>0&&!m)raf=requestAnimationFrame(go);else r(true)};raf=requestAnimationFrame(go)});
