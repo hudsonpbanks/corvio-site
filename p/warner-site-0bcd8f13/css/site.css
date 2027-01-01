@@ -370,3 +370,5 @@ footer svg{fill:currentColor}footer .m{width:84px;height:84px;color:var(--ice)}f
 .game,.game *,.toy-s,.toy-s *,.fix-s,.fix-s *,.ba,.ba *,.lid,.lid *,.inspect__stage,.inspect__stage *,.film-in canvas,.film-in img,.clip,.clip *{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 body.playing,body.playing *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .fix-s>.film-v{object-position:62% 50%}.toy-s .film-v{mix-blend-mode:multiply;object-fit:contain;transform:none}.toy-s img.off{opacity:0}
+@media (min-width:981px) and (hover:hover) and (pointer:fine){.film{height:calc(100svh + 6*60svh);--tb:clamp(40px,5vh,48px)}.film-i{height:calc(100svh + 8*60svh)}.film-in{position:sticky;top:var(--top);height:calc(100svh - var(--top))}}
+@media (hover:none),(pointer:coarse){.film-in{cursor:auto;touch-action:auto}.film-in a,.film-in button{touch-action:manipulation}}
