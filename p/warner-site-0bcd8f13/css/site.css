@@ -416,3 +416,10 @@ body[data-page="landscaping"] main section:first-of-type .cta .btn:first-child{b
 @media (max-width:980px){.toy .lp{right:auto;left:14px}}
 footer{margin-top:clamp(-20px,-.95vw,-9px);background:linear-gradient(#0000 clamp(10px,1vw,21px),#623a25 clamp(10px,1vw,21px) clamp(180px,21vw,440px),var(--ink) clamp(330px,31vw,640px))}
 @media (max-width:980px){.film-h.card{top:14px;bottom:auto;translate:none}}
+
+.strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:28px 0 34px;max-width:1000px}.strip:has(figure:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}.strip figure{margin:0}.strip img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.strip figcaption{margin-top:8px}@media (max-width:600px){.strip{gap:10px}.strip:has(figure:nth-child(3)) figure:nth-child(3){display:none}.strip:has(figure:nth-child(3)){grid-template-columns:1fr 1fr}}
+.smp img{border-radius:0}
+@media (min-width:981px){.film-r .tour,.film-r .beat{left:45vw!important}}
+@media (min-width:981px) and (max-width:1198px){.top .tel{display:block!important}.top>.btn,.top .btn{display:none!important}}
+@media (max-width:980px){.toy .lp{top:-10px;height:44px}.drop>button{font-size:1.05rem!important;color:var(--mut)!important;padding:18px 0 4px!important;border-bottom:0!important}}
+@media (min-width:981px){.reb input{height:60px;-webkit-appearance:none;appearance:none;background:none;margin:6px 0}.reb input::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:var(--ice)}.reb input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:48px;margin-top:-19px;border-radius:var(--r);background:var(--deep);border:3px solid #fff;box-shadow:0 1px 6px rgb(20 30 34/.35);cursor:grab}.reb input::-moz-range-track{height:10px;border-radius:5px;background:var(--ice)}.reb input::-moz-range-thumb{width:26px;height:44px;border-radius:var(--r);background:var(--deep);border:3px solid #fff}}
