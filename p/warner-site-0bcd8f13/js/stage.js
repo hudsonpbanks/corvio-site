@@ -32,7 +32,7 @@ now=v;v.playbackRate=Math.abs(want-at)>1?1.8:wheel?1.35:1;const how=await ended(
 busy=false;about=false;dir=0;cap(at);draw();if(at===N&&LOOP&&!calm&&!win)play('loop',{loop:true}).then(v=>v&&LB?.show(v)).catch(()=>{})};
 const go=(i,w=false)=>{wheel=w;want=Math.max(0,Math.min(N,i));draw();if(now){const k=(want-(at+dir))*dir;if(w&&(k>1||k<-1))cut=true;about=k<0;if(Math.abs(want-at)>1)now.playbackRate=1.8}run()};
 // ---- a tap brings the picture flush under the header, if part of it is off the screen
-const snap=()=>{const r=box.getBoundingClientRect(),s=document.querySelector('.top')?.offsetHeight||64,foot=document.querySelector('.bar'),low=innerHeight-(foot&&getComputedStyle(foot).display!=='none'?foot.offsetHeight:0);if(r.top<s-6||r.bottom>low+6)scrollBy({top:r.top-s,behavior:calm?'instant':'smooth'})};
+const snap=()=>{const r=box.getBoundingClientRect(),s=document.querySelector('.top')?.offsetHeight||64,foot=document.querySelector('.bar'),low=innerHeight-(foot&&getComputedStyle(foot).display!=='none'?foot.offsetHeight:0);const tight=r.height>low-s+40,nb=box.querySelector('.tour').getBoundingClientRect().bottom;if(tight){const dy=nb+10-low;if(Math.abs(dy)>8)scrollBy({top:dy,behavior:calm?'instant':'smooth'})}else if(r.top<s-6||r.bottom>low+6)scrollBy({top:r.top-s,behavior:calm?'instant':'smooth'})};
 // ---- computers: each stop owns a stretch of scrolling. Same test as in the CSS.
 const desk=matchMedia('(min-width:981px) and (hover:hover) and (pointer:fine)');let top=0,len=1,mute=0,fl=0,sr=0;
 const size=()=>{const r=el.getBoundingClientRect(),s=parseFloat(getComputedStyle(box).top)||0;top=r.top+scrollY-s;len=Math.max(1,r.height-box.offsetHeight)};
