@@ -389,3 +389,15 @@ body.playing,body.playing *{-webkit-user-select:none;user-select:none;-webkit-to
 a[href^="tel:"],a[href^="sms:"],.nb{white-space:nowrap}.btn[href^="sms:"],.cta a,.more[href^="sms:"]{white-space:normal}
 
 .how{margin-top:14px}.how summary{font:600 1.1rem/1.3 var(--jost);color:var(--deep);cursor:pointer;padding:10px 0;width:max-content}.how p{margin-top:4px}body[data-page="watering-days"] .wsrc{display:none}
+
+.fkey{display:flex;align-items:center;gap:10px;margin-top:26px;font-size:1.1rem}.fkey i{width:28px;height:16px;border-radius:3px;background:#4f6a1c;flex:none}.fkey+.frost{margin-top:22px}
+.sky-t h1{color:inherit;font-size:clamp(2.2rem,4.2vw,4.2rem);line-height:1.04;max-width:16em}@media (max-width:980px){body[data-page="watering-days"] .sky-t{height:540px}body[data-page="watering-days"] .sky-bg{height:650px}}
+
+@media (max-width:980px){.fix-s:has(.lp:not([hidden])) .fix-b{right:74px}}
+.allst{padding-top:0}.allst h3{margin:22px 0 12px}.wall2{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}.wall2 img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r)}.wall2 figure{margin:0}.wall2 figcaption{margin-top:8px}@media (max-width:980px){.wall2{grid-template-columns:1fr 1fr}}
+
+@media (max-width:980px){.nav{bottom:calc(71px + env(safe-area-inset-bottom));padding-bottom:30px}}
+.fail{margin-top:16px;padding:14px 16px;background:#fff;border:2px solid var(--ink);border-radius:var(--r);font-weight:600}.fail a{display:inline-block;padding:6px 0}.who{margin-top:14px}.canend .step{order:2}
+.canend #now-send{display:flex;justify-content:center;align-items:center;width:100%;min-height:56px;margin:20px 0 14px;border:0;border-radius:var(--r);background:var(--act,var(--deep));color:#fff;font:600 1.15rem/1 var(--jost);text-decoration:none;cursor:pointer}.canend #next{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+
+@media (max-width:480px){.game .hud{left:10px;right:66px;gap:8px}.game .hud b{font-size:1rem;padding:10px}}
