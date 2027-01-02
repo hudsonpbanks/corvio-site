@@ -12,7 +12,7 @@ const lift=k=>{t.querySelector('[data-disc]')?.setAttribute('transform',`transla
 let cur=d==='valve'?'shut':'flow',goal=cur,busy=false;const T={
 open:{rate:.55,notes:{0:'The timer sends a little power up the wire.',6:'It lifts a plunger off a tiny door. That is all the power does.',13:'The water on top sneaks out through that door.',22:'Now the water below wins. The disc lifts and the sprinklers come on.'}},
 close:{rate:.55,notes:{0:'Power off. The plunger drops and the tiny door shuts.',12:'Water fills up on top of the disc again, slowly.',36:'Enough push on top now. The disc settles down and it is shut.'}},
-grit:{rate:.5,notes:{0:'Say the timer turns off, like normal.',10:'But a bit of grit washed in and got stuck under the disc.',24:'It can’t close all the way, so a little water keeps running. The timer thinks it is off.'}},
+grit:{rate:.5,notes:{0:'Say the timer turns off, like normal.',10:'But a bit of grit washed in and got stuck under the disc.',24:'It can\'t close all the way, so a little water keeps running. The timer thinks it is off.'}},
 drop:{rate:.5,notes:{0:'The city side loses its push.',5:'The lower check snaps shut, so nothing can go back down.',10:'The top falls open and lets air in. Air breaks the pull.',18:'Water in the pipe drains to the yard, not to your kitchen. A little stays in the bottom, and that is the part that freezes.'}},
 back:{rate:.5,notes:{0:'Water comes back up and pushes the check open.',14:'It fills the inside and pops the top shut. Sometimes it spits a little right here. That is normal.',22:'Back to a normal day.'}}};
 const IDLE={open:'run',grit:'leak',flow:'flow',air:'air'};

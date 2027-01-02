@@ -401,3 +401,18 @@ a[href^="tel:"],a[href^="sms:"],.nb{white-space:nowrap}.btn[href^="sms:"],.cta a
 .canend #now-send{display:flex;justify-content:center;align-items:center;width:100%;min-height:56px;margin:20px 0 14px;border:0;border-radius:var(--r);background:var(--act,var(--deep));color:#fff;font:600 1.15rem/1 var(--jost);text-decoration:none;cursor:pointer}.canend #next{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
 
 @media (max-width:480px){.game .hud{left:10px;right:66px;gap:8px}.game .hud b{font-size:1rem;padding:10px}}
+
+/* one scale for every page */
+@media (min-width:981px){body:not([data-page="index"]) main h1{font-size:clamp(3rem,5vw,5.2rem)!important;line-height:.98}body[data-page="sprinkler-repair"] main h1,body[data-page="excavation"] main h1{font-size:clamp(2.6rem,3.9vw,4rem)!important}body[data-page="watering-days"] main h1,body[data-page="lawn-rebate"] main h1{font-size:clamp(2.6rem,4.2vw,4.4rem)!important}
+main .sec>h2,main .duo h2,main .jobs h2,main .toysec h2,main .pt h2,main .show h2,main .own h2,main .ask h2,main .end h2,main .inspect h2,main .sky-t h2,main .clips h2,main .joke h2,main .band h2,main .sheep h2,main .hd h2{font-size:clamp(2.3rem,3.9vw,4rem);line-height:1.02}}
+@media (max-width:980px){body:not([data-page="index"]) main h1{font-size:clamp(2.6rem,11.8vw,3rem)!important;line-height:1}body[data-page="excavation"] main h1,body[data-page="watering-days"] main h1,body[data-page="lawn-rebate"] main h1{font-size:clamp(2.2rem,10vw,2.5rem)!important}
+main .sec>h2,main .duo h2,main .jobs h2,main .toysec h2,main .pt h2,main .show h2,main .own h2,main .ask h2,main .end h2,main .inspect h2,main .sky-t h2,main .clips h2,main .joke h2,main .band h2,main .sheep h2,main .hd h2{font-size:clamp(2rem,9vw,2.3rem);line-height:1.04}
+.film-h .cta .btn:first-child{background:var(--act,var(--deep))!important;color:#fff!important;box-shadow:none!important}}
+.lgtx main h1{font-size:min(11vw,52px)!important}.bad select{border-color:#a3160b}
+body[data-page="landscaping"] main section:first-of-type .cta .btn:first-child{background:var(--act)}
+
+.smp{max-width:450px}.smp img{width:100%;height:auto;border-radius:var(--r)}
+.toy[data-toy=valve] .film-v,.toy[data-toy=valve] .toy-s>img{-webkit-mask-image:linear-gradient(#0000,#000 34px);mask-image:linear-gradient(#0000,#000 34px)}
+@media (max-width:980px){.toy .lp{right:auto;left:14px}}
+footer{margin-top:clamp(-20px,-.95vw,-9px);background:linear-gradient(#0000 clamp(10px,1vw,21px),#623a25 clamp(10px,1vw,21px) clamp(180px,21vw,440px),var(--ink) clamp(330px,31vw,640px))}
+@media (max-width:980px){.film-h.card{top:14px;bottom:auto;translate:none}}
