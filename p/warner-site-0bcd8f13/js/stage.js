@@ -3,14 +3,14 @@
 document.querySelectorAll('[data-film]').forEach(el=>{
 const K=el.dataset.film||'',calm=matchMedia('(prefers-reduced-motion:reduce)').matches,save=navigator.connection?.saveData,box=el.querySelector('.film-in'),skip=el.querySelector('.film-skip'),pic=box.querySelector('picture'),snow=el.querySelector('[data-snow]');
 box.querySelector('canvas:not([data-snow])')?.remove();
-const [START,END]={'':["What's under the grass?",'See a real yard'],in:['How does one go in?','What happens next'],w:['What does ice do to a pipe?','See the dates'],dr:['How do we fix a wet yard?','See a real one']}[K];
+const [START,END]={'':["What's under the grass?",'See a real yard'],in:['How does one go in?','See real ones'],w:['What does ice do to a pipe?','See the dates'],dr:['How do we fix a wet yard?','See a real one']}[K];
 let win=false,at=0,want=0,busy=false,ver=0;
 const tall=()=>innerWidth/innerHeight<.8,key=()=>(win?'w':K)+(tall()?'p':'d'),beats=()=>[...el.querySelectorAll('[data-beat]')].filter(b=>b.dataset.w===undefined||(b.dataset.w==='1')===win);
 let N=beats().length,set=key();const src=f=>`film/c/${set}/${f}.mp4`;
 // ---- clips are fetched whole before they're needed, the next ones first
 const blob={},get=f=>{const u=src(f);return blob[u]||(blob[u]=fetch(u).then(r=>r.ok?r.blob():Promise.reject()).then(b=>URL.createObjectURL(b)).catch(e=>{delete blob[u];throw e}))};
 const ahead=()=>{if(calm)return;const q=[];if(at<N)q.push('f'+at);if(at+1<N)q.push('f'+(at+1));if(at>0)q.push('b'+(at-1));if(at>=N-1&&LOOP&&!win)q.push('loop');if(save)q.length=Math.min(1,q.length);q.reduce((p,f)=>p.then(()=>get(f).catch(()=>{})),Promise.resolve())};
-const LOOP=K===''||K==='in';
+const LOOP=K===''||K==='in',LB=window.loopBtn?.(box);
 // ---- two players take turns; the one behind gets ready while the other holds its last picture
 const V=[0,1].map(()=>{const v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.disableRemotePlayback=true;v.tabIndex=-1;v.setAttribute('aria-hidden','true');v.className='film-v';pic.after(v);return v});
 const still=new Image;still.className='film-v film-st';still.alt='';pic.after(still);let front=-1;
@@ -24,12 +24,12 @@ const fade=i=>new Promise(r=>{const me=ver,n=new Image;n.onload=()=>{if(me!==ver
 // ---- captions
 const cap=i=>{beats().forEach((b,j)=>{const o=j===i-1;b.classList.toggle('on',o);b.inert=!o});el.querySelectorAll('[data-beat]').forEach(b=>{if(!beats().includes(b)){b.classList.remove('on');b.inert=true}})};
 // ---- go to a stop, one clip at a time. A new wish mid-clip is picked up when it lands; going the other way turns around on the spot.
-let dir=0,now=null,off=0,wheel=false;const run=async()=>{if(busy)return;busy=true;const me=ver;cap(0);while(want!==at){const d=want>at?1:-1,from=off;off=0;about=cut=false;
+let dir=0,now=null,off=0,wheel=false;const run=async()=>{if(busy)return;busy=true;LB?.hide();const me=ver;cap(0);while(want!==at){const d=want>at?1:-1,from=off;off=0;about=cut=false;
 if(calm||Math.abs(want-at)>(wheel?1:3)&&!from){at=want;await fade(at);if(me!==ver)return;continue}
 dir=d;const slow=setTimeout(()=>box.classList.add('load'),500);let v=null;try{v=await play(d>0?'f'+at:'b'+(at-1),{from})}catch{}clearTimeout(slow);box.classList.remove('load');if(me!==ver)return;
 if(!v){at+=d;await fade(at);if(me!==ver)return;continue}
 now=v;v.playbackRate=Math.abs(want-at)>1?1.8:wheel?1.35:1;const how=await ended(v);now=null;if(me!==ver)return;if(how==='cut'){at=want;await fade(at);if(me!==ver)return;continue}at+=d;if(how==='turn')off=Math.max(0,v.duration-v.currentTime);ahead()}
-busy=false;about=false;dir=0;cap(at);draw();if(at===N&&LOOP&&!calm&&!win)play('loop',{loop:true}).catch(()=>{})};
+busy=false;about=false;dir=0;cap(at);draw();if(at===N&&LOOP&&!calm&&!win)play('loop',{loop:true}).then(v=>v&&LB?.show(v)).catch(()=>{})};
 const go=(i,w=false)=>{wheel=w;want=Math.max(0,Math.min(N,i));draw();if(now){const k=(want-(at+dir))*dir;if(w&&(k>1||k<-1))cut=true;about=k<0;if(Math.abs(want-at)>1)now.playbackRate=1.8}run()};
 // ---- a tap brings the picture flush under the header, if part of it is off the screen
 const snap=()=>{const r=box.getBoundingClientRect(),s=document.querySelector('.top')?.offsetHeight||64,foot=document.querySelector('.bar'),low=innerHeight-(foot&&getComputedStyle(foot).display!=='none'?foot.offsetHeight:0);if(r.top<s-6||r.bottom>low+6)scrollBy({top:r.top-s,behavior:calm?'instant':'smooth'})};
@@ -55,15 +55,15 @@ go0.addEventListener('click',()=>step(1));bk.addEventListener('click',()=>step(-
 d.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}});
 // ---- with a mouse: a sideways drag is one stop, and a click on the yard starts it. Never by finger.
 let id=null,sx=0,sy=0,own=false,tap=false,ate=0;
-box.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button||e.ctrlKey||e.target.closest('.tour,.season')||(window.visualViewport?.scale||1)>1.02){id=null;return}id=e.pointerId;sx=e.clientX;sy=e.clientY;own=false;tap=!e.target.closest('a,button')});
+box.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button||e.ctrlKey||e.target.closest('.tour,.season,.lp')||(window.visualViewport?.scale||1)>1.02){id=null;return}id=e.pointerId;sx=e.clientX;sy=e.clientY;own=false;tap=!e.target.closest('a,button')});
 box.addEventListener('pointermove',e=>{if(e.pointerId!==id||own)return;const x=Math.abs(e.clientX-sx);if(x<24||x<Math.abs(e.clientY-sy)*1.2)return;own=true;ate=performance.now();step(e.clientX<sx?1:-1)});
 const end=e=>{if(e.pointerId!==id)return;id=null;if(own){ate=performance.now();return}if(tap&&e.type==='pointerup'&&want===0&&Math.hypot(e.clientX-sx,e.clientY-sy)<10)step(1)};box.addEventListener('pointerup',end);box.addEventListener('pointercancel',end);
 box.addEventListener('click',e=>{if(performance.now()-ate<350&&!e.target.closest('.tour')){e.preventDefault();e.stopPropagation()}},true);box.addEventListener('touchmove',e=>{if(own&&e.cancelable)e.preventDefault()},{passive:false});box.addEventListener('dragstart',e=>e.preventDefault());
 // ---- summer or winter: same stop, other pictures
-const sb=[...el.querySelectorAll('[data-season]')],season=async w=>{if(w===win)return;win=w;ver++;now=null;busy=false;off=0;about=false;N=beats().length;want=Math.min(want,N);at=want;set=key();sb.forEach(b=>b.setAttribute('aria-pressed',(b.dataset.season==='winter')===win));el.classList.toggle('is-winter',win);pic.querySelectorAll('source,img').forEach(n=>{const a=n.tagName==='IMG'?'src':'srcset';n[a]=n[a].replace(/first(-w)?(-p)?\.webp/,(m,x,y)=>'first'+(win?'-w':'')+(y||'')+'.webp')});draw();cap(0);await fade(at);cap(at);ahead();if(win)flakes()};
+const sb=[...el.querySelectorAll('[data-season]')],season=async w=>{if(w===win)return;win=w;ver++;LB?.hide();now=null;busy=false;off=0;about=false;N=beats().length;want=Math.min(want,N);at=want;set=key();sb.forEach(b=>b.setAttribute('aria-pressed',(b.dataset.season==='winter')===win));el.classList.toggle('is-winter',win);pic.querySelectorAll('source,img').forEach(n=>{const a=n.tagName==='IMG'?'src':'srcset';n[a]=n[a].replace(/first(-w)?(-p)?\.webp/,(m,x,y)=>'first'+(win?'-w':'')+(y||'')+'.webp')});draw();cap(0);await fade(at);cap(at);ahead();if(win)flakes()};
 sb.forEach(b=>b.addEventListener('click',()=>season(b.dataset.season==='winter')));if(location.hash==='#winter')addEventListener('load',()=>season(true));
 // ---- falling snow, only over the wide shots
 let F=[],fr=0,seen=true;const flakes=()=>{if(calm||!snow||fr)return;const c=snow.getContext('2d'),D=Math.min(devicePixelRatio||1,1.5);let w=0,h=0,last=0;const stepf=t=>{if(!win||!seen){fr=0;c.clearRect(0,0,w,h);return}fr=requestAnimationFrame(stepf);const dt=Math.min(.05,(t-last)/1000||.016);last=t;if(w!==Math.round(snow.clientWidth*D)){w=snow.width=Math.round(snow.clientWidth*D);h=snow.height=Math.round(snow.clientHeight*D);F=Array.from({length:Math.min(140,Math.round(w/8))},()=>({x:Math.random(),y:Math.random(),z:.35+Math.random()*.65,a:Math.random()*6}))}c.clearRect(0,0,w,h);if(!(at===0||at===1||at===N)||busy)return;c.fillStyle='#fff';for(const f of F){f.a+=dt*1.2;f.y=(f.y+dt*(.055+.1*f.z))%1;f.x=(f.x+dt*(.012+Math.sin(f.a)*.014)*f.z+1)%1;const k=f.y<.62?1:Math.max(0,1-(f.y-.62)/.22);if(k<=0)continue;c.globalAlpha=k*(.45+.5*f.z);c.beginPath();c.arc(f.x*w,f.y*h,(1+2.1*f.z*f.z)*D,0,7);c.fill()}c.globalAlpha=1};fr=requestAnimationFrame(stepf)};
-let near=false;new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen&&!near){near=true;setTimeout(ahead,document.readyState==='complete'?0:900)}if(!seen)V.forEach(v=>v.loop&&v.pause());else if(front>=0&&V[front].loop)V[front].play().catch(()=>{});if(seen&&win)flakes()},{rootMargin:'100px'}).observe(el);
-let rw=innerWidth;addEventListener('resize',()=>{size();if(innerWidth===rw)return;rw=innerWidth;if(key()!==set){set=key();ver++;now=null;busy=false;off=0;about=false;at=want;fade(at).then(()=>{cap(at);ahead()})}});cap(0);draw();size();addEventListener('load',()=>{size();if(desk.matches&&where())go(where(),true)});if(window.ResizeObserver)new ResizeObserver(size).observe(document.body);
+let near=false;new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen&&!near){near=true;setTimeout(ahead,document.readyState==='complete'?0:900)}if(!seen)V.forEach(v=>v.loop&&v.pause());else if(front>=0&&V[front].loop&&!window.loopOff)V[front].play().catch(()=>{});if(seen&&win)flakes()},{rootMargin:'100px'}).observe(el);
+let rw=innerWidth;addEventListener('resize',()=>{size();if(innerWidth===rw)return;rw=innerWidth;if(key()!==set){set=key();ver++;LB?.hide();now=null;busy=false;off=0;about=false;at=want;fade(at).then(()=>{cap(at);ahead()})}});cap(0);draw();size();addEventListener('load',()=>{size();if(desk.matches&&where())go(where(),true)});if(window.ResizeObserver)new ResizeObserver(size).observe(document.body);
 el.tour={get at(){return at},get busy(){return busy},go:step}});

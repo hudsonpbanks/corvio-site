@@ -103,8 +103,8 @@ if(run){const s=LAWN.score(S);h1.textContent=`Yard ${n+1} of 3`;h2.textContent=S
 leak(){const K=LEAK,O=[{slope:6},{slope:18,lines:1},{slope:24,lines:1,decoy:1}],R=K.rng(Date.now()&65535);let n=0,S=K.make(O[0],R),bites=0,clock=60,cool=0,busy=false,P=null,buf,gx=48,gy=64,geyser=0,spk=[],note='',nt=0,tall=true,pw=0,ph=0,grass=null,soil=null,q=1;
 const tex=(m,w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});f(x,w,h,m);return x.getImageData(0,0,w,h).data};
 const size=()=>{tall=H>W;const a=tall?96:128,b=tall?128:96;q=Math.min(6,Math.max(4,Math.round(Math.max(W/a,H/b)*Math.min(D,1.5))));pw=a*q;ph=b*q;buf=document.createElement('canvas');buf.width=pw;buf.height=ph;grass=tex(IM.lawn,pw,ph,(x,w,h,m)=>{const s=Math.max(w/m.width,h/m.height)*1.25;x.drawImage(m,0,0,m.width*s,m.height*s)});soil=new Float32Array(pw*ph);const g=[];for(const s of[90,34,12,5,2.2]){const gw=Math.ceil(pw/s)+2,gh=Math.ceil(ph/s)+2,A=new Float32Array(gw*gh).map(()=>Math.random());g.push([s,gw,A])}for(let y=0;y<ph;y++)for(let x=0;x<pw;x++){let v=0;for(let i=0;i<g.length;i++){const[s,gw,A]=g[i],X=x/s,Y=y/s,ix=X|0,iy=Y|0,fx=X-ix,fy=Y-iy,j=iy*gw+ix;v+=(A[j]*(1-fx)*(1-fy)+A[j+1]*fx*(1-fy)+A[j+gw]*(1-fx)*fy+A[j+gw+1]*fx*fy-.5)*[.5,.4,.45,.5,.55][i]}soil[y*pw+x]=v}paint()};
-const cell=(x,y)=>tall?[x,y]:[y,95-x+0]; // screen cell to core cell
-const back=(X,Y)=>tall?[X,Y]:[95-Y,X];
+const cell=(x,y)=>tall?[x,y]:[95-y,x]; // screen cell to core cell
+const back=(X,Y)=>tall?[X,Y]:[Y,95-X];
 const dep=(X,Y)=>{X=Math.max(0,Math.min(95,X));Y=Math.max(0,Math.min(127,Y));const x=X|0,y=Y|0,x1=Math.min(95,x+1),y1=Math.min(127,y+1),fx=X-x,fy=Y-y,d=S.dep;return(d[y*96+x]*(1-fx)+d[y*96+x1]*fx)*(1-fy)+(d[y1*96+x]*(1-fx)+d[y1*96+x1]*fx)*fy};
 const paint=()=>{const c=buf.getContext('2d'),I=c.createImageData(pw,ph),o=I.data,hm=new Float32Array(pw*ph);for(let y=0;y<ph;y++)for(let x=0;x<pw;x++){const[X,Y]=tall?[x/q,y/q]:[95-y/q,x/q];hm[y*pw+x]=dep(X,Y)}
 for(let y=0;y<ph;y++)for(let x=0;x<pw;x++){const i=y*pw+x,d=hm[i],[X,Y]=tall?[x/q,y/q]:[95-y/q,x/q],s=soil[i];let r,g,b;const edge=d+s*1.1;
@@ -124,7 +124,7 @@ draw(dt){cx.setTransform(D,0,0,D,0,0);cx.imageSmoothingQuality='high';cx.drawIma
 if(geyser>0&&run){const[a,b]=back(S.lx,S.ly),x=a*u,y=b*H/(ph/q);if(!calm)for(let i=0;i<9;i++)spk.push({x,y,vx:(Math.random()-.5)*150,vy:-(260+Math.random()*330),t:0,s:1.6+Math.random()*3,c:geyser>1?'#8d6a55':'rgba(255,255,255,.92)'})}
 spk=spk.filter(p=>(p.t+=dt)<1.1);for(const p of spk){p.vy+=720*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;cx.globalAlpha=Math.max(0,1-p.t);cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,p.s,0,7);cx.fill()}cx.globalAlpha=1;if(!run)spk=[];
 if(run){const[a,b]=back(gx,gy);cx.strokeStyle='#fff';cx.lineWidth=2.5;cx.beginPath();cx.arc(a*u,b*H/(ph/q),8*u,0,7);cx.stroke();if(nt>0){cx.font='600 22px Jost,sans-serif';cx.textAlign='center';const m=cx.measureText(note).width,x=Math.max(m/2+14,Math.min(W-m/2-14,a*u)),y=Math.max(84,b*H/(ph/q)-9*u-14);cx.fillStyle='#fff';cx.fillRect(x-m/2-12,y-27,m+24,38);cx.fillStyle='#1a1b1e';cx.fillText(note,x,y)}
-h1.textContent=`Dig ${n+1} of 3`;h2.textContent=`${bites} scoops · ${Math.max(0,Math.ceil(clock))}s`}}}},
+h1.textContent=`Dig ${n+1} of 3`;h2.textContent=`${bites} scoop${bites===1?'':'s'} · ${Math.max(0,Math.ceil(clock))}s`}}}},
 blow(){const K=BLOW;let n=0,S=K.make(K.ZONES[0]),T=0,pen=0,busy=false,mist=[],nd=0,nv=0,note='Hold for air',shake=0;
 // clear one and the view moves along to the next spot
 const move=()=>{old=calm?null:bg;tr=calm?1:0;mist=[];if(old){of={...f};soft=document.createElement('canvas');soft.width=W;soft.height=H;const c=soft.getContext('2d');c.drawImage(old,f.x,f.y,old.width*f.s,old.height*f.s);c.globalCompositeOperation='destination-in';const g=c.createLinearGradient(W*.72,0,W,0);g.addColorStop(0,'#000');g.addColorStop(1,'#0000');c.fillStyle=g;c.fillRect(0,0,W,H)}size()};
